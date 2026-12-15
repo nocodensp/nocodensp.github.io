@@ -106,43 +106,76 @@ $text = "Nouvelle demande reçue depuis nspsenegal.com\n\n"
     . "Reçue le $date. Pour répondre, utilisez « Répondre » : votre e-mail partira chez $nom.\n";
 
 // Version mise en forme : des tableaux et des styles en ligne, seuls lus partout (Gmail, Outlook, téléphone).
+// Ordre de lecture : qui écrit, son message, puis comment le joindre.
 $tel = preg_replace('/[^0-9+]/', '', $telephone);
-$rows = '';
-foreach ([
-    'Nom' => h($nom),
-    'Entreprise' => h($entreprise),
-    'E-mail' => '<a href="mailto:' . h($email) . '" style="color:#1767A6">' . h($email) . '</a>',
-    'Téléphone' => $tel !== '' ? '<a href="tel:' . $tel . '" style="color:#1767A6">' . h($telephone) . '</a>' : h($telephone),
-    'Besoin' => h($besoin),
-] as $label => $value) {
-    if ($value === '') continue;
-    $rows .= '<tr><td style="padding:11px 12px 11px 0;border-bottom:1px solid #E3ECF5;color:#5A6685;font-size:14px;width:96px;vertical-align:top">' . $label . '</td>'
-        . '<td style="padding:11px 0;border-bottom:1px solid #E3ECF5;color:#0D1240;font-size:15px;font-weight:600;word-break:break-word">' . $value . '</td></tr>';
+$answer = 'mailto:' . h($email) . '?subject=' . rawurlencode('Votre demande à NSP');
+$words = preg_split('/\s+/u', $nom);
+$initials = h(implode('', array_map(fn (string $w): string => preg_match('/\p{L}/u', $w, $m) ? $m[0] : '', array_slice($words, 0, 2))));
+$button = 'display:inline-block;font-size:16px;font-weight:700;line-height:20px;text-decoration:none;padding:14px 26px;border-radius:26px;margin:0 8px 10px 0;';
+$buttons = '<a href="' . $answer . '" style="' . $button . 'background:#3FC0EE;border:2px solid #3FC0EE;color:#0D1240">Répondre par e-mail</a>';
+$contacts = ['E-mail' => '<a href="' . $answer . '" style="color:#1767A6;text-decoration:none">' . h($email) . '</a>'];
+if ($tel !== '') {
+    $contacts['Téléphone'] = '<a href="tel:' . $tel . '" style="color:#1767A6;text-decoration:none">' . h($telephone) . '</a>';
+    $buttons .= '<a href="tel:' . $tel . '" style="' . $button . 'background:#FFFFFF;border:2px solid #C9DDEF;color:#0D1240">Appeler</a>';
 }
-$intro = h($nom) . ($entreprise !== '' ? ' (' . h($entreprise) . ')' : '');
+$cells = '';
+foreach ($contacts as $label => $value) {
+    $cells .= '<td class="col" width="50%" style="padding:0 12px 14px 0;vertical-align:top;font-size:16px;font-weight:700;line-height:1.5;word-break:break-word">'
+        . '<span style="color:#5A6685;font-size:14px;font-weight:400">' . $label . '</span><br>' . $value . '</td>';
+}
+$company = $entreprise !== '' ? '<br><span style="color:#5A6685;font-size:16px;font-weight:400">' . h($entreprise) . '</span>' : '';
+$name = h($nom);
 $service = h($service);
 $body = nl2br(h($message), false);
-$answer = 'mailto:' . h($email) . '?subject=' . rawurlencode('Votre demande à NSP');
+$preview = h((string) preg_replace('/\s+/u', ' ', $message));
 
 $html = <<<HTML
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nouvelle demande</title></head>
-<body style="margin:0;padding:0;background:#EAF3FF">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EAF3FF"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;font-family:Arial,Helvetica,sans-serif">
-<tr><td style="background:#0D1240;padding:20px 28px">
-<table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="padding-right:14px"><img src="https://nspsenegal.com/icon-192.png" width="48" height="48" alt="NSP" style="display:block;border:0"></td>
-<td style="color:#FFFFFF;font-size:20px;font-weight:700;line-height:1.3">Nouvelle demande<br><span style="color:#9FD9F5;font-size:14px;font-weight:400">Formulaire de nspsenegal.com</span></td>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nouvelle demande</title>
+<style>
+@media (max-width: 520px) {
+  .pad { padding-left: 22px !important; padding-right: 22px !important; }
+  .title { font-size: 25px !important; }
+  .bot { width: 104px !important; height: auto !important; }
+  .col { display: block !important; width: auto !important; }
+}
+</style>
+</head>
+<body style="margin:0;padding:0;background:#DDEDFA">
+<div style="display:none;max-height:0;overflow:hidden">$preview</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#DDEDFA"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border-radius:20px;overflow:hidden;font-family:'Trebuchet MS',Verdana,Arial,sans-serif;color:#0D1240">
+
+<tr><td class="pad" bgcolor="#0D1240" style="background:#0D1240;padding:26px 20px 0 34px;border-radius:20px 20px 0 0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td style="vertical-align:middle;padding:0 0 24px">
+<img src="https://nspsenegal.com/icon-192.png" width="46" height="46" alt="NSP" style="display:block;border:0;margin-bottom:18px">
+<div class="title" style="color:#FFFFFF;font-size:30px;font-weight:700;line-height:1.2">Vous avez une nouvelle demande</div>
+</td>
+<td align="right" style="vertical-align:bottom;width:170px"><img class="bot" src="https://nspsenegal.com/brand/mascotte.png" width="170" alt="" style="display:block;border:0"></td>
 </tr></table>
 </td></tr>
-<tr><td style="padding:26px 28px 8px;color:#0D1240;font-size:17px;line-height:1.5"><strong>$intro</strong> vous a écrit au sujet de : <strong>$service</strong>.</td></tr>
-<tr><td style="padding:8px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">$rows</table></td></tr>
-<tr><td style="padding:18px 28px 6px;color:#5A6685;font-size:14px">Message</td></tr>
-<tr><td style="padding:0 28px"><div style="background:#F3F8FE;border-left:4px solid #3FC0EE;padding:16px 18px;color:#0D1240;font-size:16px;line-height:1.6;word-break:break-word">$body</div></td></tr>
-<tr><td style="padding:24px 28px 28px"><a href="$answer" style="display:inline-block;background:#3FC0EE;color:#0D1240;font-size:16px;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:24px">Répondre par e-mail</a></td></tr>
-<tr><td style="padding:16px 28px;border-top:1px solid #E3ECF5;color:#5A6685;font-size:13px;line-height:1.5">Demande reçue le $date (heure de Dakar).</td></tr>
+
+<tr><td class="pad" bgcolor="#3FC0EE" style="background:#3FC0EE;padding:13px 34px;font-size:17px;font-weight:700;line-height:1.4">$service</td></tr>
+
+<tr><td class="pad" style="padding:30px 34px 20px">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td width="58" height="58" align="center" bgcolor="#0D1240" style="width:58px;height:58px;background:#0D1240;border-radius:29px;color:#FFFFFF;font-size:21px;font-weight:700">$initials</td>
+<td style="padding-left:16px;font-size:22px;font-weight:700;line-height:1.3">$name$company</td>
+</tr></table>
+</td></tr>
+
+<tr><td class="pad" style="padding:0 34px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td bgcolor="#EEF6FD" style="background:#EEF6FD;border-radius:4px 18px 18px 18px;padding:22px 24px;font-size:17px;line-height:1.65;word-break:break-word">$body</td>
+</tr></table></td></tr>
+
+<tr><td class="pad" style="padding:26px 34px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>$cells</tr></table></td></tr>
+
+<tr><td class="pad" style="padding:6px 34px 24px">$buttons</td></tr>
+
+<tr><td class="pad" style="padding:16px 34px 20px;border-top:1px solid #DCE9F5;color:#5A6685;font-size:13px;line-height:1.5">Reçue le $date, heure de Dakar, depuis le formulaire de nspsenegal.com</td></tr>
 </table>
 </td></tr></table>
 </body>
