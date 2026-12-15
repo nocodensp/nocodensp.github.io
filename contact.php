@@ -80,24 +80,89 @@ if (count($past) >= MAX_SENDS) {
 $past[] = $now;
 @file_put_contents($file, implode(',', $past), LOCK_EX);
 
-$body = "Nouveau message depuis le site NSP\n\n"
+date_default_timezone_set('Africa/Dakar');
+$date = date('d/m/Y à H:i');
+// « Solutions digitales (app, plateforme…) » devient « Solutions digitales » dans l'objet.
+$service = trim((string) preg_replace('/\s*\(.*$/u', '', $besoin));
+$subject = "Nouvelle demande de $nom : $service";
+
+/** Objet avec accents, en morceaux courts comme l'exige la norme des e-mails. */
+function encoded(string $text): string {
+    preg_match_all('/.{1,14}/us', $text, $parts);
+    return implode("\r\n ", array_map(fn (string $p): string => '=?UTF-8?B?' . base64_encode($p) . '?=', $parts[0]));
+}
+function h(string $text): string {
+    return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+}
+
+// Version texte, pour les messageries qui n'affichent pas la mise en forme.
+$text = "Nouvelle demande reçue depuis nspsenegal.com\n\n"
     . "Nom : $nom\n"
-    . 'Entreprise : ' . ($entreprise ?: '-') . "\n"
-    . "Email : $email\n"
-    . 'Téléphone : ' . ($telephone ?: '-') . "\n"
+    . ($entreprise !== '' ? "Entreprise : $entreprise\n" : '')
+    . "E-mail : $email\n"
+    . ($telephone !== '' ? "Téléphone : $telephone\n" : '')
     . "Besoin : $besoin\n\n"
-    . "$message\n";
+    . "Message :\n$message\n\n"
+    . "Reçue le $date. Pour répondre, utilisez « Répondre » : votre e-mail partira chez $nom.\n";
+
+// Version mise en forme : des tableaux et des styles en ligne, seuls lus partout (Gmail, Outlook, téléphone).
+$tel = preg_replace('/[^0-9+]/', '', $telephone);
+$rows = '';
+foreach ([
+    'Nom' => h($nom),
+    'Entreprise' => h($entreprise),
+    'E-mail' => '<a href="mailto:' . h($email) . '" style="color:#1767A6">' . h($email) . '</a>',
+    'Téléphone' => $tel !== '' ? '<a href="tel:' . $tel . '" style="color:#1767A6">' . h($telephone) . '</a>' : h($telephone),
+    'Besoin' => h($besoin),
+] as $label => $value) {
+    if ($value === '') continue;
+    $rows .= '<tr><td style="padding:11px 12px 11px 0;border-bottom:1px solid #E3ECF5;color:#5A6685;font-size:14px;width:96px;vertical-align:top">' . $label . '</td>'
+        . '<td style="padding:11px 0;border-bottom:1px solid #E3ECF5;color:#0D1240;font-size:15px;font-weight:600;word-break:break-word">' . $value . '</td></tr>';
+}
+$intro = h($nom) . ($entreprise !== '' ? ' (' . h($entreprise) . ')' : '');
+$service = h($service);
+$body = nl2br(h($message), false);
+$answer = 'mailto:' . h($email) . '?subject=' . rawurlencode('Votre demande à NSP');
+
+$html = <<<HTML
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nouvelle demande</title></head>
+<body style="margin:0;padding:0;background:#EAF3FF">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EAF3FF"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;font-family:Arial,Helvetica,sans-serif">
+<tr><td style="background:#0D1240;padding:20px 28px">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="padding-right:14px"><img src="https://nspsenegal.com/icon-192.png" width="48" height="48" alt="NSP" style="display:block;border:0"></td>
+<td style="color:#FFFFFF;font-size:20px;font-weight:700;line-height:1.3">Nouvelle demande<br><span style="color:#9FD9F5;font-size:14px;font-weight:400">Formulaire de nspsenegal.com</span></td>
+</tr></table>
+</td></tr>
+<tr><td style="padding:26px 28px 8px;color:#0D1240;font-size:17px;line-height:1.5"><strong>$intro</strong> vous a écrit au sujet de : <strong>$service</strong>.</td></tr>
+<tr><td style="padding:8px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">$rows</table></td></tr>
+<tr><td style="padding:18px 28px 6px;color:#5A6685;font-size:14px">Message</td></tr>
+<tr><td style="padding:0 28px"><div style="background:#F3F8FE;border-left:4px solid #3FC0EE;padding:16px 18px;color:#0D1240;font-size:16px;line-height:1.6;word-break:break-word">$body</div></td></tr>
+<tr><td style="padding:24px 28px 28px"><a href="$answer" style="display:inline-block;background:#3FC0EE;color:#0D1240;font-size:16px;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:24px">Répondre par e-mail</a></td></tr>
+<tr><td style="padding:16px 28px;border-top:1px solid #E3ECF5;color:#5A6685;font-size:13px;line-height:1.5">Demande reçue le $date (heure de Dakar).</td></tr>
+</table>
+</td></tr></table>
+</body>
+</html>
+HTML;
+
+$boundary = 'nsp-' . bin2hex(random_bytes(12));
+$part = fn (string $type, string $content): string => "--$boundary\r\n"
+    . "Content-Type: $type; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+    . chunk_split(base64_encode($content)) . "\r\n";
 
 $sent = mail(
     TO,
-    '=?UTF-8?B?' . base64_encode('Contact site NSP') . '?=',
-    chunk_split(base64_encode($body)),
+    encoded($subject),
+    $part('text/plain', $text) . $part('text/html', $html) . "--$boundary--\r\n",
     [
         'From' => 'Site NSP <' . FROM . '>',
         'Reply-To' => $email,
         'MIME-Version' => '1.0',
-        'Content-Type' => 'text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding' => 'base64',
+        'Content-Type' => 'multipart/alternative; boundary="' . $boundary . '"',
     ],
     '-f' . FROM
 );
