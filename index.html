@@ -8,7 +8,9 @@
   <meta name="theme-color" content="#EAF3FF">
   <meta property="og:title" content="NSP, agence digitale à Dakar">
   <meta property="og:description" content="Visitez notre QG en 3D : du site web à l'application, des solutions digitales sur-mesure.">
-  <meta property="og:image" content="brand/logo-nsp.webp">
+  <meta property="og:image" content="https://nspsenegal.com/brand/logo-nsp.webp">
+  <meta property="og:url" content="https://nspsenegal.com/">
+  <link rel="canonical" href="https://nspsenegal.com/">
   <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -27,9 +29,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
   <link id="fonts-css" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
-  <script type="module" crossorigin src="./assets/main-Cc7mKPZR.js"></script>
+  <script type="module" crossorigin src="./assets/main-BX_jrJcJ.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/gsap-Bjnq05Rt.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-BKgijnAi.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-DEg0liYO.css">
 </head>
 <body>
   <a class="skip" href="#zone-0">Aller au contenu</a>
@@ -253,7 +255,8 @@
             <option>Charte réseaux sociaux</option>
             <option>Formation NSP Academia</option>
           </select></label>
-          <label>Votre message<textarea name="message" rows="2" required></textarea></label>
+          <label>Votre message<textarea name="message" rows="2" maxlength="5000" required></textarea></label>
+          <label class="form-trap" aria-hidden="true">Ne pas remplir<input name="site_web" type="text" tabindex="-1" autocomplete="off"></label>
           <button class="btn btn-primary" type="submit">Envoyer un message</button>
           <p class="form-status small" id="form-status" role="status"></p>
         </form>
