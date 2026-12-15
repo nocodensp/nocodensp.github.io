@@ -4,7 +4,10 @@
 declare(strict_types=1);
 ini_set('display_errors', '0');
 
-const TO = 'support@nspsenegal.com';
+const FROM = 'support@nspsenegal.com';
+// Boîte de réception provisoire, en base64 : ce dépôt est public, les robots à spam ne la lisent pas en clair.
+// Quand la boîte professionnelle existe : define('TO', FROM);
+define('TO', base64_decode('bm9jb2Rlc29sdXRpb25wcm92aWRlcnNAZ21haWwuY29t'));
 const ORIGINS = ['https://nspsenegal.com', 'https://www.nspsenegal.com', 'https://nocodensp.github.io'];
 const MAX_SENDS = 8;      // envois par visiteur
 const WINDOW = 600;       // en 10 minutes
@@ -59,7 +62,7 @@ if ($nom === '' || $besoin === '' || $message === '' || !filter_var($email, FILT
     reply(422, ['ok' => false, 'error' => 'champs']);
 }
 
-// Tant que la boîte e-mail du domaine n'existe pas, on le dit au lieu de perdre le message.
+// Si l'adresse de réception ne peut pas recevoir d'e-mails, on le dit au lieu de perdre le message.
 if (!checkdnsrr(substr(strrchr(TO, '@'), 1) . '.', 'MX')) {
     reply(503, ['ok' => false, 'error' => 'envoi']);
 }
@@ -90,12 +93,12 @@ $sent = mail(
     '=?UTF-8?B?' . base64_encode('Contact site NSP') . '?=',
     chunk_split(base64_encode($body)),
     [
-        'From' => 'Site NSP <' . TO . '>',
+        'From' => 'Site NSP <' . FROM . '>',
         'Reply-To' => $email,
         'MIME-Version' => '1.0',
         'Content-Type' => 'text/plain; charset=UTF-8',
         'Content-Transfer-Encoding' => 'base64',
     ],
-    '-f' . TO
+    '-f' . FROM
 );
 reply($sent ? 200 : 502, $sent ? ['ok' => true] : ['ok' => false, 'error' => 'envoi']);
