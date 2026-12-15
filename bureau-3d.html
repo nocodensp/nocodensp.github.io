@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NSP — No Code Solutions Provider | Agence no code à Dakar</title>
+  <meta name="description" content="NSP accompagne les entreprises dans leur transformation digitale grâce à des solutions no code innovantes, rapides et accessibles : sites web, applications, automatisation, branding, SEO et formation.">
+  <meta name="theme-color" content="#030620">
+  <meta property="og:title" content="NSP — No Code Solutions Provider">
+  <meta property="og:description" content="Visitez notre bureau virtuel : du site web à l'application, des solutions no code sur-mesure.">
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/bureau-BaT360mN.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/gsap-Bjnq05Rt.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.core-DSrHsnE-.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-DS65UI9p.js">
+  <link rel="modulepreload" crossorigin href="./assets/Pass-DqX25y50.js">
+  <link rel="modulepreload" crossorigin href="./assets/ShaderPass-CDmEKeaI.js">
+  <link rel="modulepreload" crossorigin href="./assets/EffectComposer-D4YegwDa.js">
+  <link rel="modulepreload" crossorigin href="./assets/RenderPass-D90NXTXK.js">
+  <link rel="modulepreload" crossorigin href="./assets/OutputPass-BaJhh-t_.js">
+  <link rel="modulepreload" crossorigin href="./assets/RoomEnvironment-C5clW-6e.js">
+  <link rel="modulepreload" crossorigin href="./assets/RoundedBoxGeometry-BL8InYwQ.js">
+  <link rel="stylesheet" crossorigin href="./assets/bureau-DQnvx1c4.css">
+</head>
+<body>
+  <a class="skip" href="#room-0">Aller au contenu</a>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="fallback-bg" aria-hidden="true"></div>
+
+  <!-- Écran de démarrage -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <svg class="loader-logo" viewBox="0 0 30 36" aria-hidden="true"><rect x="0" y="10" width="8" height="26" rx="4" fill="#3DBEF5"/><rect x="11" y="4" width="8" height="32" rx="4" fill="#2A8FE0"/><circle cx="26" cy="5" r="4" fill="#3DBEF5"/><rect x="22" y="14" width="8" height="22" rx="4" fill="#07189D"/></svg>
+      <p class="mono">Allumage du bureau NSP<span class="dots"></span></p>
+      <div class="loader-bar"><span id="loader-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- Barre du haut -->
+  <header class="topbar reveal">
+    <button class="brand" type="button" data-go="0" aria-label="NSP, retour à l'accueil">
+      <svg width="28" height="34" viewBox="0 0 30 36" aria-hidden="true"><rect x="0" y="10" width="8" height="26" rx="4" fill="#3DBEF5"/><rect x="11" y="4" width="8" height="32" rx="4" fill="#2A8FE0"/><circle cx="26" cy="5" r="4" fill="#3DBEF5"/><rect x="22" y="14" width="8" height="22" rx="4" fill="#07189D"/></svg>
+      <span>NO <b>CODE</b></span>
+    </button>
+    <div class="room-chip glass mono" aria-hidden="true"><i></i><span id="room-chip">Salle 00 — Accueil</span></div>
+    <button class="btn btn-primary" type="button" data-go="6">Demander un devis</button>
+  </header>
+
+  <!-- Contenu : une section par salle du bureau -->
+  <main id="rooms">
+    <section class="room" id="room-0" data-room="0" aria-labelledby="t0">
+      <div class="panel glass">
+        <p class="kicker mono">No code solutions provider — Dakar</p>
+        <h1 id="t0" class="hero-title">Grow<span>.</span></h1>
+        <p class="lead">Développez votre visibilité avec nos solutions sur-mesure.</p>
+        <p>Bienvenue dans notre bureau. Chaque salle est un métier de NSP : faites défiler pour la visiter, du site web à l'application.</p>
+        <div class="row">
+          <button class="btn btn-primary" type="button" data-go="1">Visiter le bureau →</button>
+          <button class="btn btn-ghost" type="button" data-go="6">Demander un devis</button>
+        </div>
+        <dl class="stats">
+          <div><dt>Performance</dt><dd>86<span>%</span></dd></div>
+          <div><dt>Améliorations moyennes</dt><dd>98<span>%</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="room" id="room-1" data-room="1" aria-labelledby="t1">
+      <div class="panel glass">
+        <p class="kicker mono">Salle 01 — Atelier no code</p>
+        <h2 id="t1">Votre app, bloc par bloc.</h2>
+        <p>Création d'applications, plateformes digitales et sites web personnalisés, sans code : livrés plus vite, faciles à faire évoluer.</p>
+        <p class="mono small">Assemblez une app : les blocs tombent dans l'atelier</p>
+        <div class="builder">
+          <div class="mods" role="group" aria-label="Modules de l'application">
+            <button type="button" class="chip" data-mod="0" aria-pressed="true">Formulaire</button>
+            <button type="button" class="chip" data-mod="1" aria-pressed="false">Base de données</button>
+            <button type="button" class="chip" data-mod="2" aria-pressed="true">Paiement mobile</button>
+            <button type="button" class="chip" data-mod="3" aria-pressed="false">Notifications</button>
+            <button type="button" class="chip" data-mod="4" aria-pressed="false">Tableau de bord</button>
+            <button type="button" class="chip" data-mod="5" aria-pressed="false">Automatisation</button>
+          </div>
+          <div class="phone" aria-label="Aperçu de l'application assemblée"><i></i><ul id="phone-list"></ul></div>
+        </div>
+        <p class="small"><b id="mod-count" class="accent">2/6 modules</b> — puis optimisation &amp; automatisation de vos processus internes.</p>
+      </div>
+    </section>
+
+    <section class="room" id="room-2" data-room="2" aria-labelledby="t2">
+      <div class="panel glass">
+        <p class="kicker mono">Salle 02 — Stratégie</p>
+        <h2 id="t2">On prépare le décollage.</h2>
+        <div class="tabs" role="tablist" aria-label="Services stratégie">
+          <button type="button" role="tab" class="chip" data-seg="0" aria-selected="true" id="tab-0" aria-controls="seg-panel">Marketing &amp; lancement</button>
+          <button type="button" role="tab" class="chip" data-seg="1" aria-selected="false" id="tab-1" aria-controls="seg-panel">Conseil</button>
+          <button type="button" role="tab" class="chip" data-seg="2" aria-selected="false" id="tab-2" aria-controls="seg-panel">SEO &amp; SEA</button>
+        </div>
+        <div class="card glass" role="tabpanel" id="seg-panel" aria-labelledby="tab-0">
+          <h3 id="seg-title">Stratégie marketing &amp; lancement de produit</h3>
+          <p id="seg-text">Élaboration de stratégies de marketing digital, planning de lancement produit, promotion et positionnement.</p>
+        </div>
+        <p class="small">Sur le tableau blanc de la salle, la courbe se trace en direct.</p>
+      </div>
+    </section>
+
+    <section class="room" id="room-3" data-room="3" aria-labelledby="t3">
+      <div class="panel glass">
+        <p class="kicker mono">Salle 03 — Studio créa</p>
+        <h2 id="t3">Une image qui vous ressemble.</h2>
+        <div class="stack">
+          <article class="card glass"><h3>Identité visuelle &amp; branding</h3><p>Création de logo, charte graphique complète, supports visuels.</p></article>
+          <article class="card glass"><h3>Vidéo de présentation</h3><p>Des vidéos intuitives et attractives : pour promouvoir, expliquer, inspirer.</p></article>
+          <article class="card glass"><h3>Charte réseaux sociaux</h3><p>Visuels, templates, bannières, design de posts.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="room" id="room-4" data-room="4" aria-labelledby="t4">
+      <div class="panel glass">
+        <p class="kicker mono">Salle 04 — Labo projets</p>
+        <h2 id="t4">Nos études de cas.</h2>
+        <p class="small">Choisissez un projet : son écran s'allume sur le mur. Vous pouvez aussi cliquer directement les écrans.</p>
+        <div class="projects" role="group" aria-label="Projets">
+          <button type="button" class="chip proj" data-proj="0" aria-pressed="true"><b>Wetio</b><span class="mono">Business</span></button>
+          <button type="button" class="chip proj" data-proj="1" aria-pressed="false"><b>Reparek</b><span class="mono">Transformation digitale</span></button>
+          <button type="button" class="chip proj" data-proj="2" aria-pressed="false"><b>Vente flash</b><span class="mono">Business</span></button>
+          <button type="button" class="chip proj" data-proj="3" aria-pressed="false"><b>Sunu Livraison</b><span class="mono">Transformation digitale</span></button>
+          <button type="button" class="chip proj" data-proj="4" aria-pressed="false"><b>Sunu Tontine</b><span class="mono">Finance</span></button>
+          <button type="button" class="chip proj" data-proj="5" aria-pressed="false"><b>SenBoutique</b><span class="mono">Finance</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="room" id="room-5" data-room="5" aria-labelledby="t5">
+      <div class="panel glass">
+        <p class="kicker mono">Salle 05 — NSP Academia</p>
+        <h2 id="t5">Apprenez le no code.</h2>
+        <p>Des formations pour maîtriser les outils no code et devenir autonome sur vos projets.</p>
+        <ul class="pills">
+          <li class="glass">Création d'apps</li>
+          <li class="glass">Automatisations</li>
+          <li class="glass">Design</li>
+          <li class="glass">Réseaux sociaux</li>
+        </ul>
+        <button class="btn btn-primary" type="button" data-go="6">Je veux me former</button>
+      </div>
+    </section>
+
+    <section class="room" id="room-6" data-room="6" aria-labelledby="t6">
+      <div class="panel glass">
+        <p class="kicker mono">Salle 06 — Cockpit</p>
+        <h2 id="t6">Prêt à décoller ?</h2>
+        <form class="form" id="contact-form" novalidate>
+          <label>Nom et prénom<input name="nom" type="text" autocomplete="name" required></label>
+          <label>Votre email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Que cherchez-vous ?<textarea name="message" rows="3" required></textarea></label>
+          <button class="btn btn-primary" type="submit">Envoyer un message</button>
+          <p class="form-status small" id="form-status" role="status"></p>
+        </form>
+        <address class="contact mono">
+          <a href="tel:+221762009857">+221 76 200 98 57</a>
+          <a href="mailto:support@nspsenegal.com">support@nspsenegal.com</a>
+          <span>Dakar, Keur Massar</span>
+        </address>
+        <ul class="team" aria-label="L'équipe NSP">
+          <li><span class="avatar">AD</span><span><b>Alioune DIEDHIOU</b>CEO / Agentic AI</span></li>
+          <li><span class="avatar">GG</span><span><b>Guillaume Birame GOMIS</b>Project manager &amp; tech</span></li>
+          <li><span class="avatar">FD</span><span><b>Faustin Yannick DIATTA</b>Marketing manager</span></li>
+          <li><span class="avatar">AD</span><span><b>Abdina DIEDHIOU</b>Développeur no code</span></li>
+        </ul>
+        <p class="legal mono">©2026 NSP — No Code Solutions Provider</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Robot guide (rendu en 3D dans cette zone) -->
+  <div id="bubble" class="bubble glass reveal" aria-live="polite"></div>
+  <button id="mascot-slot" class="reveal" type="button" aria-label="Le robot NSP : cliquez pour un conseil"></button>
+
+  <!-- Plan du bureau -->
+  <nav class="plan glass reveal" aria-label="Plan du bureau">
+    <ol id="plan-list">
+      <li><button type="button" data-go="0" aria-label="Salle 00 : Accueil"><span class="mono" aria-hidden="true">00</span><span class="lbl">Accueil</span></button></li>
+      <li><button type="button" data-go="1" aria-label="Salle 01 : Atelier no code"><span class="mono" aria-hidden="true">01</span><span class="lbl">Atelier</span></button></li>
+      <li><button type="button" data-go="2" aria-label="Salle 02 : Stratégie"><span class="mono" aria-hidden="true">02</span><span class="lbl">Stratégie</span></button></li>
+      <li><button type="button" data-go="3" aria-label="Salle 03 : Studio créa"><span class="mono" aria-hidden="true">03</span><span class="lbl">Studio</span></button></li>
+      <li><button type="button" data-go="4" aria-label="Salle 04 : Labo projets"><span class="mono" aria-hidden="true">04</span><span class="lbl">Projets</span></button></li>
+      <li><button type="button" data-go="5" aria-label="Salle 05 : NSP Academia"><span class="mono" aria-hidden="true">05</span><span class="lbl">Academia</span></button></li>
+      <li><button type="button" data-go="6" aria-label="Salle 06 : Contact"><span class="mono" aria-hidden="true">06</span><span class="lbl">Contact</span></button></li>
+    </ol>
+    <div class="progress"><span id="progress"></span></div>
+  </nav>
+  <p class="hint mono reveal" aria-hidden="true">Molette · glisser · ← →</p>
+
+  <div id="cursor" aria-hidden="true"></div>
+
+</body>
+</html>

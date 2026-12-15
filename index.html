@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NSP | Agence digitale à Dakar : applications, sites web, marketing</title>
+  <meta name="description" content="Visitez le QG de NSP en 3D : applications, sites web, stratégie, branding, projets et formation. Du site web à l'application, des solutions sur-mesure, rapides et accessibles.">
+  <meta name="theme-color" content="#EAF3FF">
+  <meta property="og:title" content="NSP, agence digitale à Dakar">
+  <meta property="og:description" content="Visitez notre QG en 3D : du site web à l'application, des solutions digitales sur-mesure.">
+  <meta property="og:image" content="brand/logo-nsp.webp">
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="preload" href="brand/mascotte.webp" as="image" type="image/webp">
+  <script>
+    // Theme before first paint (no flash): light unless the visitor chose dark
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('nsp-theme2'); } catch (e) {}
+      if (t !== 'dark') t = 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link id="fonts-css" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
+  <script type="module" crossorigin src="./assets/main-Cc7mKPZR.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/gsap-Bjnq05Rt.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-BKgijnAi.css">
+</head>
+<body>
+  <a class="skip" href="#zone-0">Aller au contenu</a>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <!-- Mode léger : une image fixe par zone, avec les mêmes points cliquables -->
+  <div class="lite-stage" id="lite-stage"></div>
+  <div class="mode-toast" id="mode-toast" role="status" hidden>
+    <p id="mode-toast-text"></p>
+    <button class="btn btn-ghost" id="mode-toast-3d" type="button">Essayer la 3D</button>
+    <button class="mode-toast-x" id="mode-toast-close" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="bg" aria-hidden="true"><i class="bg-aurora"></i><i class="bg-grid"></i><i class="bg-stars"></i><i class="bg-sun"></i><i class="bg-moon"></i></div>
+
+  <!-- Démarrage -->
+  <div id="loader" role="status">
+    <div class="splash-grid" aria-hidden="true"></div>
+    <div class="splash-bot">
+      <svg class="splash-rings" viewBox="0 0 300 300" aria-hidden="true">
+        <circle class="r1" cx="150" cy="150" r="140"/>
+        <circle class="r2" cx="150" cy="150" r="118"/>
+        <circle class="r3" cx="150" cy="150" r="96"/>
+        <path class="r4" d="M150 2a148 148 0 0 1 148 148"/>
+      </svg>
+      <div class="splash-holo">
+        <img src="brand/mascotte.webp" alt="" width="382" height="331">
+        <span class="splash-scan" aria-hidden="true"></span>
+      </div>
+      <div class="splash-base" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="splash-pix" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <p class="splash-pct mono"><b id="splash-pct">0</b><span>%</span></p>
+    <p class="splash-text mono" id="splash-text">Initialisation…</p>
+    <div class="loader-bar"><span id="loader-fill"></span></div>
+  </div>
+
+  <!-- Barre du haut : logo, zones, devis -->
+  <header class="topbar">
+    <button class="brand" type="button" data-go="0" aria-label="NSP, retour à l'accueil">
+      <span class="brand-card"><img src="brand/logo-symbole.webp" alt="" width="205" height="192"></span>
+    </button>
+    <nav class="tabs-nav glass" aria-label="Zones du QG">
+      <ol id="tabs">
+        <li><button type="button" data-go="0"><i>00</i>Accueil</button></li>
+        <li><button type="button" data-go="1"><i>01</i>À propos</button></li>
+        <li><button type="button" data-go="2"><i>02</i>Usine</button></li>
+        <li><button type="button" data-go="3"><i>03</i>Stratégie</button></li>
+        <li><button type="button" data-go="4"><i>04</i>Studio</button></li>
+        <li><button type="button" data-go="5"><i>05</i>Projets</button></li>
+        <li><button type="button" data-go="6"><i>06</i>Academia</button></li>
+        <li><button type="button" data-go="7"><i>07</i>Contact</button></li>
+      </ol>
+      <span class="tab-ink" id="tab-ink" aria-hidden="true"></span>
+    </nav>
+    <div class="top-actions">
+      <button class="theme-btn glass" id="theme-btn" type="button" aria-pressed="false" aria-label="Passer en mode clair">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="theme-btn glass mode-btn" id="mode-btn" type="button" aria-pressed="false" aria-label="Passer en mode léger" title="3D ou mode léger">
+        <svg class="i-cube" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v0M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+        <svg class="i-flat" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m3.5 15 5-4 4 3 3-2 5 4"/></svg>
+      </button>
+      <button class="btn btn-primary btn-cta" type="button" data-go="7" aria-label="Demander un devis"><span class="cta-long">Demander un devis</span><span class="cta-short">Devis</span></button>
+    </div>
+  </header>
+
+  <!-- Contenu : une section par zone du QG -->
+  <main id="zones">
+    <section class="zone" id="zone-0" aria-labelledby="t0">
+      <div class="panel glass">
+        <p class="kicker mono"><span class="dot"></span>Agence digitale · Dakar</p>
+        <h1 id="t0" class="hero-title">Grow<span>.</span></h1>
+        <p class="lead">Développez votre visibilité avec nos solutions sur-mesure.</p>
+        <p>Nous accompagnons les entreprises dans leur transformation digitale grâce à des solutions digitales rapides, efficaces et innovantes : du site web à l'application, tout en optimisant vos processus internes.</p>
+        <div class="row">
+          <button class="btn btn-primary" type="button" data-go="1">Visiter le QG <span aria-hidden="true">→</span></button>
+          <button class="btn btn-ghost btn-tour" type="button" data-tour><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>Visite guidée</button>
+          <button class="btn btn-ghost" type="button" data-overview>Vue d'ensemble</button>
+        </div>
+        <ol class="pillars-mini">
+          <li><b>01</b> Création d'outils sur mesure</li>
+          <li><b>02</b> Optimisation &amp; automatisation</li>
+          <li><b>03</b> Conseil &amp; stratégie digitale</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="zone" id="zone-1" aria-labelledby="t1">
+      <div class="panel glass">
+        <p class="kicker mono"><span class="dot"></span>Zone 01 · À propos de nous</p>
+        <h2 id="t1">Rendre le numérique simple et efficace.</h2>
+        <p>NSP est née d'un constat clair : les entreprises ont besoin de solutions digitales agiles, sans complexité technique. Nos clients concrétisent leurs projets rapidement et durablement, avec l'accompagnement et la qualité au cœur de chaque projet.</p>
+        <div class="tabs" role="group" aria-label="Notre histoire en 4 points">
+          <button type="button" class="chip" data-pillar="0" aria-pressed="false">Accessibilité</button>
+          <button type="button" class="chip" data-pillar="1" aria-pressed="false">Innovation</button>
+          <button type="button" class="chip" data-pillar="2" aria-pressed="false">Accompagnement</button>
+          <button type="button" class="chip" data-pillar="3" aria-pressed="false">Résultats</button>
+        </div>
+        <p class="card pillar-text" id="pillar-text">Notre histoire en 4 piliers : choisissez-en un, il s'allume dans la salle.</p>
+        <dl class="stats">
+          <div><dt>Ans d'expertise</dt><dd>7</dd></div>
+          <div><dt>Clients satisfaits</dt><dd>70<span>+</span></dd></div>
+        </dl>
+        <ul class="team" aria-label="Direction de l'entreprise">
+          <li><span class="avatar">AD</span><span><b>Alioune DIEDHIOU</b>CEO / Agentic AI</span></li>
+          <li><span class="avatar">GG</span><span><b>Guillaume Birame GOMIS</b>Project manager &amp; responsable tech</span></li>
+          <li><span class="avatar">FD</span><span><b>Faustin Yannick DIATTA</b>Marketing manager</span></li>
+          <li><span class="avatar">AD</span><span><b>Abdina DIEDHIOU</b>Développeur no code</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zone" id="zone-2" aria-labelledby="t2">
+      <div class="panel glass">
+        <p class="kicker mono"><span class="dot"></span>Zone 02 · Solutions digitales</p>
+        <h2 id="t2">Usine de la NSP.</h2>
+        <p>Des outils performants, évolutifs et alignés sur vos besoins métiers, sans développement lourd. Choisissez une chaîne : les bras robots l'assemblent bloc par bloc sur l'écran géant.</p>
+        <div class="mods" role="group" aria-label="Chaînes de production">
+          <button type="button" class="chip" data-line="0" aria-pressed="true">Application métier</button>
+          <button type="button" class="chip" data-line="1" aria-pressed="false">Plateforme digitale</button>
+          <button type="button" class="chip" data-line="2" aria-pressed="false">Site web</button>
+          <button type="button" class="chip" data-line="3" aria-pressed="false">Automatisation</button>
+        </div>
+        <p class="card" id="line-text"></p>
+        <ul class="pills small-pills" aria-label="Les avantages">
+          <li>Mise en production plus rapide</li><li>Coûts optimisés</li><li>Évolutif et flexible</li><li>Autonomie</li><li>Accompagnement de bout en bout</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zone" id="zone-3" aria-labelledby="t3">
+      <div class="panel glass">
+        <p class="kicker mono"><span class="dot"></span>Zone 03 · L’agence</p>
+        <h2 id="t3">Stratégie &amp; accompagnement.</h2>
+        <div class="tabs" role="tablist" aria-label="Services stratégie">
+          <button type="button" role="tab" class="chip" data-seg="0" aria-selected="true" id="tab-0" aria-controls="seg-panel">Marketing &amp; lancement</button>
+          <button type="button" role="tab" class="chip" data-seg="1" aria-selected="false" id="tab-1" aria-controls="seg-panel">Conseil</button>
+          <button type="button" role="tab" class="chip" data-seg="2" aria-selected="false" id="tab-2" aria-controls="seg-panel">SEO &amp; SEA</button>
+        </div>
+        <div class="card" role="tabpanel" id="seg-panel" aria-labelledby="tab-0">
+          <h3 id="seg-title"></h3>
+          <p id="seg-text"></p>
+          <ol class="steps" id="seg-steps"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone" id="zone-4" aria-labelledby="t4">
+      <div class="panel glass">
+        <p class="kicker mono"><span class="dot"></span>Zone 04 · Le studio</p>
+        <h2 id="t4">Identité &amp; communication.</h2>
+        <div class="stack">
+          <article class="card"><h3>Logo &amp; charte graphique</h3><p>Logo unique, lisible et mémorisable ; charte complète (typographies, couleurs, règles, iconographie) ; déclinaisons : cartes de visite, présentations, réseaux, site web.</p></article>
+          <article class="card"><h3>Vidéo de présentation</h3><p>Concept et storytelling, production, montage et habillage : vidéos institutionnelles, explicatives, démonstrations, formats courts et vidéos de lancement.</p></article>
+          <article class="card"><h3>Charte réseaux sociaux</h3><p>Templates de posts, carrousels, stories et reels ; bannières LinkedIn, Instagram, Facebook, YouTube ; adaptés à chaque plateforme pour plus d'engagement.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone" id="zone-5" aria-labelledby="t5">
+      <div class="panel glass">
+        <p class="kicker mono"><span class="dot"></span>Zone 05 · Labo projets</p>
+        <h2 id="t5">Nos études de cas.</h2>
+        <div class="projects" role="group" aria-label="Projets">
+          <button type="button" class="chip proj" data-proj="0" aria-pressed="true"><b>Wetio</b><span class="mono">Business</span></button>
+          <button type="button" class="chip proj" data-proj="1" aria-pressed="false"><b>Reparek</b><span class="mono">Transformation digitale</span></button>
+          <button type="button" class="chip proj" data-proj="2" aria-pressed="false"><b>Yéex Ñàkk</b><span class="mono">Commerce</span></button>
+          <button type="button" class="chip proj" data-proj="3" aria-pressed="false"><b>IAB Connect</b><span class="mono">Formation</span></button>
+          <button type="button" class="chip proj" data-proj="4" aria-pressed="false"><b>Nasaly</b><span class="mono">Formation</span></button>
+          <button type="button" class="chip proj" data-proj="5" aria-pressed="false"><b>Sunu Livraison</b><span class="mono">Transformation digitale</span></button>
+          <button type="button" class="chip proj" data-proj="6" aria-pressed="false"><b>Sunu Tontine</b><span class="mono">Finance</span></button>
+          <button type="button" class="chip proj" data-proj="7" aria-pressed="false"><b>SenBoutique</b><span class="mono">Finance</span></button>
+          <button type="button" class="chip proj" data-proj="8" aria-pressed="false"><b>Sunu Services</b><span class="mono">Business</span></button>
+        </div>
+        <article class="card proj-card" aria-live="polite"><h3 id="proj-title"></h3><p id="proj-text"></p><p class="mono tech" id="proj-cat"></p></article>
+      </div>
+    </section>
+
+    <section class="zone" id="zone-6" aria-labelledby="t6">
+      <div class="panel glass">
+        <p class="kicker mono"><span class="dot"></span>Zone 06 · NSP Academia &amp; blog</p>
+        <h2 id="t6">Apprenez le no code.</h2>
+        <p class="soon"><span aria-hidden="true"></span>En cours d'élaboration · ouverture prochaine</p>
+        <p>Bientôt, des formations pour maîtriser les outils no code et devenir autonome : création d'apps, automatisations, design, réseaux sociaux.</p>
+        <ul class="pills">
+          <li>Création d'apps</li><li>Automatisations</li><li>Design</li><li>Réseaux sociaux</li>
+        </ul>
+        <h3>Nos articles</h3>
+        <ul class="articles">
+          <li><span class="mono">Transformation digitale</span>Le no code : un levier stratégique pour accélérer la transformation digitale</li>
+          <li><span class="mono">Innovation &amp; performance</span>Pourquoi les entreprises gagnent du temps grâce aux solutions no code</li>
+          <li><span class="mono">UI/UX</span>De l'idée au produit : comment lancer une application sans coder</li>
+          <li><span class="mono">Website</span>Workflow, automatisation et performance : structurer des process efficaces</li>
+        </ul>
+        <button class="btn btn-primary" type="button" data-go="7">Être prévenu de l'ouverture</button>
+      </div>
+    </section>
+
+    <section class="zone" id="zone-7" aria-labelledby="t7">
+      <div class="panel glass">
+        <p class="kicker mono"><span class="dot"></span>Zone 07 · Contact</p>
+        <h2 id="t7">Parlons de votre projet.</h2>
+        <form class="form" id="contact-form" novalidate>
+          <div class="form-row">
+            <label>Nom et prénom<input name="nom" type="text" autocomplete="name" required></label>
+            <label>Entreprise<input name="entreprise" type="text" autocomplete="organization"></label>
+          </div>
+          <div class="form-row">
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Téléphone<input name="telephone" type="tel" autocomplete="tel"></label>
+          </div>
+          <label>Votre besoin<select name="besoin" required>
+            <option value="">Choisir un service</option>
+            <option>Solutions digitales (app, plateforme, site, automatisation)</option>
+            <option>Stratégie marketing &amp; lancement de produit</option>
+            <option>Accompagnement &amp; conseil</option>
+            <option>Référencement SEO &amp; SEA</option>
+            <option>Logo &amp; charte graphique</option>
+            <option>Vidéo de présentation</option>
+            <option>Charte réseaux sociaux</option>
+            <option>Formation NSP Academia</option>
+          </select></label>
+          <label>Votre message<textarea name="message" rows="2" required></textarea></label>
+          <button class="btn btn-primary" type="submit">Envoyer un message</button>
+          <p class="form-status small" id="form-status" role="status"></p>
+        </form>
+        <address class="contact mono">
+          <a href="tel:+221762009857">+221 76 200 98 57</a>
+          <a href="mailto:support@nspsenegal.com">support@nspsenegal.com</a>
+          <span>Dakar, Keur Massar</span>
+        </address>
+        <p class="legal mono">©2026 NSP — No Code Solutions Provider</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Étiquettes des zones, posées sur l'île -->
+  <div id="pins" aria-hidden="true"></div>
+  <!-- Repères pulsants sur les objets cliquables de la zone visitée -->
+  <div id="hotspots" class="hotspots"></div>
+  <!-- Bulle du robot, qui le suit -->
+  <div id="bubble" class="bubble" aria-live="polite"></div>
+
+  <!-- Visite : au choix, seul ou guidé par le robot -->
+  <div class="visit" id="visit" role="dialog" aria-modal="true" aria-labelledby="visit-title" hidden>
+    <div class="visit-card">
+      <img class="visit-bot" src="brand/mascotte.webp" alt="" width="382" height="331">
+      <h2 id="visit-title">Comment voulez-vous visiter le QG&nbsp;?</h2>
+      <button class="visit-opt visit-opt-main" type="button" id="visit-guided">
+        <span class="visit-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></span>
+        <span><b>Visite guidée</b><small>Le robot vous fait le tour des 8 zones, environ 1 minute.</small></span>
+      </button>
+      <button class="visit-opt" type="button" id="visit-free">
+        <span class="visit-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span>
+        <span><b>Je visite seul</b><small>Vous explorez à votre rythme.</small></span>
+      </button>
+      <p class="visit-note">Vous pourrez lancer la visite guidée à tout moment.</p>
+    </div>
+  </div>
+  <div class="guide" id="guide" role="region" aria-label="Visite guidée" hidden>
+    <img class="guide-bot" src="brand/mascotte.webp" alt="" width="382" height="331">
+    <div class="guide-body">
+      <p class="guide-step mono" id="guide-step">Étape 1 / 8</p>
+      <p class="guide-text" id="guide-text" aria-live="polite"></p>
+      <span class="guide-bar" aria-hidden="true"><i id="guide-bar"></i></span>
+    </div>
+    <div class="guide-ctl">
+      <button type="button" id="guide-pause" aria-label="Mettre en pause"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></button>
+      <button type="button" id="guide-next" aria-label="Étape suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 7 7-7 7M17 5v14"/></svg></button>
+      <button type="button" id="guide-stop" aria-label="Arrêter la visite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <!-- Bulle « Explorer » sur les objets cliquables -->
+  <div id="hint" class="hint" aria-hidden="true"><span class="mono">Explorer ▸</span><b></b></div>
+  <!-- Titre affiché pendant le passage du portail -->
+  <div id="warp-label" class="warp-label" aria-hidden="true"><span class="mono"></span><b></b></div>
+
+  <!-- Espace détaillé : ouvert en cliquant un objet de l'île -->
+  <aside id="detail" class="detail" aria-hidden="true" aria-labelledby="detail-title">
+    <div class="detail-top">
+      <button type="button" class="btn btn-ghost detail-back" id="detail-back"><span aria-hidden="true">←</span> Retour au QG</button>
+      <span class="mono detail-code" id="detail-code"></span>
+    </div>
+    <div class="detail-body" id="detail-body" data-lenis-prevent></div>
+  </aside>
+
+  <!-- Vue d'ensemble (grand écran) : composer son projet, les zones concernées s'allument sur l'île -->
+  <aside class="compose glass" id="compose" aria-labelledby="compose-title" data-lenis-prevent>
+    <h2 id="compose-title">Composez votre projet.</h2>
+    <p class="compose-lead">Choisissez vos besoins : les équipes concernées s'allument sur l'île.</p>
+    <div class="compose-needs" id="compose-needs" role="group" aria-label="Vos besoins"></div>
+    <div class="compose-plan" id="compose-plan" aria-live="polite"></div>
+    <button class="btn btn-primary" type="button" id="compose-send" disabled>Demander ce devis</button>
+  </aside>
+
+  <div class="dock">
+    <button class="btn btn-ghost glass dock-btn" type="button" data-overview aria-pressed="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3L18.8 8 12 11.7 5.2 8 12 4.3ZM5 9.7l6 3.3v6.7l-6-3.3V9.7Zm8 10V13l6-3.3v6.7l-6 3.3Z" fill="currentColor"/></svg>
+      <span id="dock-label">Vue d'ensemble</span>
+    </button>
+    <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  </div>
+
+  <!-- Mobile : barre de commande et plan du QG -->
+  <nav class="mnav" id="mnav" aria-label="Zones du QG" data-lenis-prevent-touch>
+    <div class="dial" id="dial">
+      <span class="dial-notch" aria-hidden="true"></span>
+      <div class="dial-ring" id="dial-ring"></div>
+    </div>
+    <button class="mnav-now" id="mnav-now" type="button" aria-expanded="false" aria-controls="qmap">
+      <b id="mnav-name">Accueil</b>
+      <span class="mono"><span id="mnav-code">00 / 07</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 14 5-5 5 5"/></svg>Plan</span>
+    </button>
+  </nav>
+  <div class="qmap" id="qmap" role="dialog" aria-modal="true" aria-labelledby="qmap-title" hidden>
+    <div class="qmap-sheet">
+      <div class="qmap-head">
+        <p class="mono" id="qmap-title">Plan du QG</p>
+        <button class="qmap-close" type="button" data-close-map aria-label="Fermer le plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="qmap-island">
+        <span class="qmap-ring" aria-hidden="true"></span>
+        <div class="qmap-nodes" id="qmap-nodes"></div>
+      </div>
+      <div class="qmap-actions">
+        <button class="btn btn-primary btn-tour" type="button" data-tour><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>Visite guidée</button>
+        <button class="btn btn-ghost qmap-ov" id="qmap-overview" type="button">Toute l'île en 3D</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
