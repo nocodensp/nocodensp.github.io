@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="lite">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +22,6 @@
   <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="preload" href="brand/mascotte.webp" as="image" type="image/webp">
   <script>
     // Theme before first paint (no flash): light unless the visitor chose dark
     (function () {
@@ -39,17 +38,25 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
   <script>(function(){var q=location.search,n=navigator,c=n.connection||{},s=null;try{s=localStorage.getItem('nsp-mode')}catch(e){}
 if(!/[?&]3d/.test(q)&&(/[?&]lite/.test(q)||/^lite/.test(s||'')||(s!=='3d'&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')||(n.deviceMemory||8)<=2||(n.hardwareConcurrency||8)<=2))))return;
-["EffectComposer-D4YegwDa.js","fuse-BPZOg8gJ.js","mascot-BD0_tgqs.js","OutputPass-BaJhh-t_.js","Pass-DqX25y50.js","RenderPass-D90NXTXK.js","RoomEnvironment-C5clW-6e.js","RoundedBoxGeometry-BL8InYwQ.js","ShaderPass-CDmEKeaI.js","textures-CdHZZRFF.js","three.core-DSrHsnE-.js","three.module-DS65UI9p.js","world-Do0eAEWN.js"].forEach(function(f){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href='./assets/'+f;document.head.appendChild(l)})})()</script>
-  <script type="module" crossorigin src="./assets/main-Deb5StBE.js"></script>
+["EffectComposer-D4YegwDa.js","fuse-DUs-9jP7.js","mascot-BY8rP8CH.js","OutputPass-BaJhh-t_.js","Pass-DqX25y50.js","RenderPass-D90NXTXK.js","RoomEnvironment-C5clW-6e.js","RoundedBoxGeometry-BL8InYwQ.js","ShaderPass-CDmEKeaI.js","textures-CdHZZRFF.js","three.core-DSrHsnE-.js","three.module-DS65UI9p.js","world-Ciz7Zml5.js"].forEach(function(f){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href='./assets/'+f;document.head.appendChild(l)})})()</script>
+  <script type="module" crossorigin src="./assets/main-BWjJMsAc.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/gsap-Bjnq05Rt.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-BktCOF1_.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-CPbXhJ0n.css">
 </head>
 <body>
   <a class="skip" href="#zone-0">Aller au contenu</a>
 
   <canvas id="scene" aria-hidden="true"></canvas>
-  <!-- Mode léger : une image fixe par zone, avec les mêmes points cliquables -->
-  <div class="lite-stage" id="lite-stage"></div>
+  <!-- Une image fixe par zone, avec les mêmes points cliquables : le mode léger, et la première vue pendant que la 3D se prépare -->
+  <div class="lite-stage" id="lite-stage"><div class="lite-frame on" data-zone="0"><div class="lite-world"><img class="lite-scene" alt="" fetchpriority="high"></div><img class="lite-bot" alt="" fetchpriority="high"><div class="lite-world"><div class="lite-points"></div></div></div></div>
+  <script>
+    // First picture of the island, in the right theme, before any other script
+    (function () {
+      var t = document.documentElement.dataset.theme;
+      document.querySelector('.lite-scene').src = './lite/z0-' + t + '.webp';
+      document.querySelector('.lite-bot').src = './lite/b0-' + t + '.webp';
+    })();
+  </script>
   <div class="mode-toast" id="mode-toast" role="status" hidden>
     <p id="mode-toast-text"></p>
     <button class="btn btn-ghost" id="mode-toast-3d" type="button">Essayer la 3D</button>
@@ -57,27 +64,8 @@ if(!/[?&]3d/.test(q)&&(/[?&]lite/.test(q)||/^lite/.test(s||'')||(s!=='3d'&&(c.sa
   </div>
   <div class="bg" aria-hidden="true"><i class="bg-aurora"></i><i class="bg-grid"></i><i class="bg-stars"></i><i class="bg-sun"></i><i class="bg-moon"></i></div>
 
-  <!-- Démarrage -->
-  <div id="loader" role="status">
-    <div class="splash-grid" aria-hidden="true"></div>
-    <div class="splash-bot">
-      <svg class="splash-rings" viewBox="0 0 300 300" aria-hidden="true">
-        <circle class="r1" cx="150" cy="150" r="140"/>
-        <circle class="r2" cx="150" cy="150" r="118"/>
-        <circle class="r3" cx="150" cy="150" r="96"/>
-        <path class="r4" d="M150 2a148 148 0 0 1 148 148"/>
-      </svg>
-      <div class="splash-holo">
-        <img src="brand/mascotte.webp" alt="" width="382" height="331">
-        <span class="splash-scan" aria-hidden="true"></span>
-      </div>
-      <div class="splash-base" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="splash-pix" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
-    <p class="splash-pct mono"><b id="splash-pct">0</b><span>%</span></p>
-    <p class="splash-text mono" id="splash-text">Initialisation…</p>
-    <div class="loader-bar"><span id="loader-fill"></span></div>
-  </div>
+  <!-- La 3D se prépare derrière l'image de l'île -->
+  <div class="boot-pill" id="boot-pill" role="status"><span id="boot-text">La 3D se prépare</span><i aria-hidden="true"><b id="boot-fill"></b></i></div>
 
   <!-- Barre du haut : logo, zones, devis -->
   <header class="topbar">
@@ -113,7 +101,7 @@ if(!/[?&]3d/.test(q)&&(/[?&]lite/.test(q)||/^lite/.test(s||'')||(s!=='3d'&&(c.sa
   <!-- Contenu : une section par zone du QG -->
   <main id="zones">
     <section class="zone" id="zone-0" aria-labelledby="t0">
-      <div class="panel glass">
+      <div class="panel glass in">
         <p class="kicker mono"><span class="dot"></span>NSP · No Code Solutions Provider</p>
         <h1 id="t0"><span class="hero-title">Grow<span>.</span></span> <span class="hero-sub">Agence digitale à Dakar : sites web, applications et marketing sur mesure.</span></h1>
         <p>Nous accompagnons les entreprises dans leur transformation digitale grâce à des solutions rapides, efficaces et innovantes : du site web à l'application, tout en optimisant vos processus internes.</p>
