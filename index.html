@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" class="lite">
+<html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,9 +19,10 @@
   <link rel="alternate" hreflang="en" href="https://nspsenegal.com/en/">
   <link rel="alternate" hreflang="x-default" href="https://nspsenegal.com/">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://nspsenegal.com/#nsp","name":"NSP","alternateName":["No Code Solutions Provider","NSP Sénégal"],"url":"https://nspsenegal.com/","logo":"https://nspsenegal.com/icon-192.png","image":"https://nspsenegal.com/brand/partage.jpg","description":"Agence digitale à Dakar : sites web, applications, automatisation, référencement, identité visuelle et conseil.","telephone":"+221762009857","email":"nocodesolutionproviders@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Keur Massar","addressLocality":"Dakar","addressCountry":"SN"},"areaServed":[{"@type":"Country","name":"Sénégal"},{"@type":"Place","name":"International"}],"knowsLanguage":["fr"]},{"@type":"WebSite","@id":"https://nspsenegal.com/#site","url":"https://nspsenegal.com/","name":"NSP","inLanguage":"fr","publisher":{"@id":"https://nspsenegal.com/#nsp"}}]}</script>
-  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/brand/mascotte.webp" as="image" type="image/webp">
   <script>
     // Theme before first paint (no flash): light unless the visitor chose dark
     (function () {
@@ -38,25 +39,17 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
   <script>(function(){var q=location.search,n=navigator,c=n.connection||{},s=null;try{s=localStorage.getItem('nsp-mode')}catch(e){}
 if(!/[?&]3d/.test(q)&&(/[?&]lite/.test(q)||/^lite/.test(s||'')||(s!=='3d'&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')||(n.deviceMemory||8)<=2||(n.hardwareConcurrency||8)<=2))))return;
-["EffectComposer-D4YegwDa.js","fuse-DUs-9jP7.js","mascot-BY8rP8CH.js","OutputPass-BaJhh-t_.js","Pass-DqX25y50.js","RenderPass-D90NXTXK.js","RoomEnvironment-C5clW-6e.js","RoundedBoxGeometry-BL8InYwQ.js","ShaderPass-CDmEKeaI.js","textures-CdHZZRFF.js","three.core-DSrHsnE-.js","three.module-DS65UI9p.js","world-Ciz7Zml5.js"].forEach(function(f){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href='./assets/'+f;document.head.appendChild(l)})})()</script>
-  <script type="module" crossorigin src="./assets/main-BWjJMsAc.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/gsap-Bjnq05Rt.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-CPbXhJ0n.css">
+["three.module-DS65UI9p.js","three.core-DSrHsnE-.js","EffectComposer-D4YegwDa.js","ShaderPass-CDmEKeaI.js","Pass-DqX25y50.js","RenderPass-D90NXTXK.js","OutputPass-BaJhh-t_.js","RoomEnvironment-C5clW-6e.js","world-F-xj84gi.js","fuse-JTjiJITB.js","RoundedBoxGeometry-BL8InYwQ.js","textures-CdHZZRFF.js","mascot-CpxwLiIR.js"].forEach(function(f){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href='/assets/'+f;document.head.appendChild(l)})})()</script>
+  <script type="module" crossorigin src="/assets/main-F9vKpvpT.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/gsap-Bjnq05Rt.js">
+  <link rel="stylesheet" crossorigin href="/assets/main-SB4Kn9b5.css">
 </head>
 <body>
   <a class="skip" href="#zone-0">Aller au contenu</a>
 
   <canvas id="scene" aria-hidden="true"></canvas>
-  <!-- Une image fixe par zone, avec les mêmes points cliquables : le mode léger, et la première vue pendant que la 3D se prépare -->
-  <div class="lite-stage" id="lite-stage"><div class="lite-frame on" data-zone="0"><div class="lite-world"><img class="lite-scene" alt="" fetchpriority="high"></div><img class="lite-bot" alt="" fetchpriority="high"><div class="lite-world"><div class="lite-points"></div></div></div></div>
-  <script>
-    // First picture of the island, in the right theme, before any other script
-    (function () {
-      var t = document.documentElement.dataset.theme;
-      document.querySelector('.lite-scene').src = './lite/z0-' + t + '.webp';
-      document.querySelector('.lite-bot').src = './lite/b0-' + t + '.webp';
-    })();
-  </script>
+  <!-- Mode léger : une image fixe par zone, avec les mêmes points cliquables -->
+  <div class="lite-stage" id="lite-stage"></div>
   <div class="mode-toast" id="mode-toast" role="status" hidden>
     <p id="mode-toast-text"></p>
     <button class="btn btn-ghost" id="mode-toast-3d" type="button">Essayer la 3D</button>
@@ -64,13 +57,34 @@ if(!/[?&]3d/.test(q)&&(/[?&]lite/.test(q)||/^lite/.test(s||'')||(s!=='3d'&&(c.sa
   </div>
   <div class="bg" aria-hidden="true"><i class="bg-aurora"></i><i class="bg-grid"></i><i class="bg-stars"></i><i class="bg-sun"></i><i class="bg-moon"></i></div>
 
-  <!-- La 3D se prépare derrière l'image de l'île -->
+  <!-- Démarrage -->
+  <div id="loader" role="status">
+    <div class="splash-grid" aria-hidden="true"></div>
+    <div class="splash-bot">
+      <svg class="splash-rings" viewBox="0 0 300 300" aria-hidden="true">
+        <circle class="r1" cx="150" cy="150" r="140"/>
+        <circle class="r2" cx="150" cy="150" r="118"/>
+        <circle class="r3" cx="150" cy="150" r="96"/>
+        <path class="r4" d="M150 2a148 148 0 0 1 148 148"/>
+      </svg>
+      <div class="splash-holo">
+        <img src="/brand/mascotte.webp" alt="" width="382" height="331">
+        <span class="splash-scan" aria-hidden="true"></span>
+      </div>
+      <div class="splash-base" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="splash-pix" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <p class="splash-pct mono"><b id="splash-pct">0</b><span>%</span></p>
+    <p class="splash-text mono" id="splash-text">Initialisation…</p>
+    <div class="loader-bar"><span id="loader-fill"></span></div>
+  </div>
+  <!-- Si la 3D tarde, l'image de l'île prend la place de l'écran de démarrage et ceci l'annonce -->
   <div class="boot-pill" id="boot-pill" role="status"><span id="boot-text">La 3D se prépare</span><i aria-hidden="true"><b id="boot-fill"></b></i></div>
 
   <!-- Barre du haut : logo, zones, devis -->
   <header class="topbar">
     <button class="brand" type="button" data-go="0" aria-label="NSP, retour à l'accueil">
-      <span class="brand-card"><img src="brand/logo-symbole.webp" alt="" width="205" height="192"></span>
+      <span class="brand-card"><img src="/brand/logo-symbole.webp" alt="" width="205" height="192"></span>
     </button>
     <nav class="tabs-nav glass" aria-label="Zones du QG">
       <ol id="tabs">
@@ -94,6 +108,7 @@ if(!/[?&]3d/.test(q)&&(/[?&]lite/.test(q)||/^lite/.test(s||'')||(s!=='3d'&&(c.sa
         <svg class="i-cube" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v0M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
         <svg class="i-flat" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m3.5 15 5-4 4 3 3-2 5 4"/></svg>
       </button>
+      <a class="theme-btn glass lang-btn" id="lang-btn" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
       <button class="btn btn-primary btn-cta" type="button" data-go="7" aria-label="Demander un devis"><span class="cta-long">Demander un devis</span><span class="cta-short">Devis</span></button>
     </div>
   </header>
@@ -101,7 +116,7 @@ if(!/[?&]3d/.test(q)&&(/[?&]lite/.test(q)||/^lite/.test(s||'')||(s!=='3d'&&(c.sa
   <!-- Contenu : une section par zone du QG -->
   <main id="zones">
     <section class="zone" id="zone-0" aria-labelledby="t0">
-      <div class="panel glass in">
+      <div class="panel glass">
         <p class="kicker mono"><span class="dot"></span>NSP · No Code Solutions Provider</p>
         <h1 id="t0"><span class="hero-title">Grow<span>.</span></span> <span class="hero-sub">Agence digitale à Dakar : sites web, applications et marketing sur mesure.</span></h1>
         <p>Nous accompagnons les entreprises dans leur transformation digitale grâce à des solutions rapides, efficaces et innovantes : du site web à l'application, tout en optimisant vos processus internes.</p>
@@ -278,7 +293,7 @@ if(!/[?&]3d/.test(q)&&(/[?&]lite/.test(q)||/^lite/.test(s||'')||(s!=='3d'&&(c.sa
           <a href="mailto:nocodesolutionproviders@gmail.com">nocodesolutionproviders@gmail.com</a>
           <span>Dakar, Keur Massar</span>
         </address>
-        <p class="pages"><a href="/services/">Tous nos services</a><a href="/nos-projets/">Réalisations</a><a href="/a-propos-de-nous/">À propos</a><a href="/en/" lang="en" hreflang="en">English</a></p>
+        <p class="pages"><a href="/services/">Tous nos services</a><a href="/nos-projets/">Réalisations</a><a href="/a-propos-de-nous/">À propos</a></p>
         <p class="legal mono">© 2026 NSP — No Code Solutions Provider</p>
       </div>
     </section>
@@ -294,7 +309,7 @@ if(!/[?&]3d/.test(q)&&(/[?&]lite/.test(q)||/^lite/.test(s||'')||(s!=='3d'&&(c.sa
   <!-- Visite : au choix, seul ou guidé par le robot -->
   <div class="visit" id="visit" role="dialog" aria-modal="true" aria-labelledby="visit-title" hidden>
     <div class="visit-card">
-      <img class="visit-bot" src="brand/mascotte.webp" alt="" width="382" height="331">
+      <img class="visit-bot" src="/brand/mascotte.webp" alt="" width="382" height="331">
       <h2 id="visit-title">Comment voulez-vous visiter le QG&nbsp;?</h2>
       <button class="visit-opt visit-opt-main" type="button" id="visit-guided">
         <span class="visit-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></span>
@@ -308,7 +323,7 @@ if(!/[?&]3d/.test(q)&&(/[?&]lite/.test(q)||/^lite/.test(s||'')||(s!=='3d'&&(c.sa
     </div>
   </div>
   <div class="guide" id="guide" role="region" aria-label="Visite guidée" hidden>
-    <img class="guide-bot" src="brand/mascotte.webp" alt="" width="382" height="331">
+    <img class="guide-bot" src="/brand/mascotte.webp" alt="" width="382" height="331">
     <div class="guide-body">
       <p class="guide-step mono" id="guide-step">Étape 1 / 8</p>
       <p class="guide-text" id="guide-text" aria-live="polite"></p>
