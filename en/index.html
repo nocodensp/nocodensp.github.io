@@ -28,9 +28,9 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
 <link id="fonts-css" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
-<script>(function(){(function(){var e=location.search,t=navigator,n=t.connection||{},r=null;try{r=localStorage.getItem(`nsp-mode`)}catch{}!/[?&]3d/.test(e)&&(/[?&]lite/.test(e)||/^lite/.test(r||``)||r!==`3d`&&(n.saveData||/(^|-)2g$/.test(n.effectiveType||``)||(t.deviceMemory||8)<=2||(t.hardwareConcurrency||8)<=2))||[`three.module-1i3IbaEH.js`,`three.core-DSrHsnE-.js`,`EffectComposer-B0YvePsN.js`,`ShaderPass-7TDIaZDx.js`,`Pass-DqX25y50.js`,`RenderPass-DOd3UJ_1.js`,`OutputPass-CtaXKzGu.js`,`RoomEnvironment-BmVhX9bi.js`,`world-BSutVec5.js`,`fuse-Db5EJCdQ.js`,`textures-C9XHttYr.js`,`mascot-rXxS1_7F.js`].forEach(function(e){var t=document.createElement(`link`);t.rel=`modulepreload`,t.crossOrigin=``,t.href=`/assets/`+e,document.head.appendChild(t)})})()})();</script>
-<script type="module" crossorigin src="/assets/main-4DbZinJ0.js"></script>
-<link rel="stylesheet" crossorigin href="/assets/main-B6eWpjYD.css">
+<script>(function(){(function(){var e=location.search,t=navigator,n=t.connection||{},r=null;try{r=localStorage.getItem(`nsp-mode`)}catch{}!/[?&]3d/.test(e)&&(/[?&]lite/.test(e)||/^lite/.test(r||``)||r!==`3d`&&(n.saveData||/(^|-)2g$/.test(n.effectiveType||``)||(t.deviceMemory||8)<=2||(t.hardwareConcurrency||8)<=2))||[`three.module-1i3IbaEH.js`,`three.core-DSrHsnE-.js`,`EffectComposer-B0YvePsN.js`,`ShaderPass-7TDIaZDx.js`,`Pass-DqX25y50.js`,`RenderPass-DOd3UJ_1.js`,`OutputPass-CtaXKzGu.js`,`RoomEnvironment-BmVhX9bi.js`,`world-Dv-_yRlK.js`,`fuse-BK_NeNTi.js`,`textures-C9XHttYr.js`,`mascot-BqwU4xJh.js`].forEach(function(e){var t=document.createElement(`link`);t.rel=`modulepreload`,t.crossOrigin=``,t.href=`/assets/`+e,document.head.appendChild(t)})})()})();</script>
+<script type="module" crossorigin src="/assets/main-BnF3JCQD.js"></script>
+<link rel="stylesheet" crossorigin href="/assets/main--00fSSIO.css">
 </head>
 <body>
 <a class="skip" href="#zone-0">Skip to content</a>
@@ -259,18 +259,20 @@
 <div id="hotspots" class="hotspots"></div>
 <div id="bubble" class="bubble" aria-live="polite"></div>
 <div class="visit" id="visit" role="dialog" aria-modal="true" aria-labelledby="visit-title" hidden>
+<div class="visit-bot" aria-hidden="true"><span class="visit-pad"></span><i></i><img src="/brand/mascotte.webp" alt="" width="382" height="331"></div>
 <div class="visit-card">
-<img class="visit-bot" src="/brand/mascotte.webp" alt="" width="382" height="331">
+<button class="visit-x" type="button" id="visit-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 <h2 id="visit-title">How would you like to tour the HQ?</h2>
-<button class="visit-opt visit-opt-main" type="button" id="visit-guided">
-<span class="visit-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></span>
-<span><b>Guided tour</b><small>The robot shows you around all 8 areas in about a minute.</small></span>
-</button>
-<button class="visit-opt" type="button" id="visit-free">
-<span class="visit-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span>
-<span><b>On my own</b><small>Explore at your own pace.</small></span>
-</button>
+<div class="visit-modes">
+<button class="visit-opt" type="button" id="visit-guided"><svg class="visit-map" viewBox="0 0 220 120" aria-hidden="true"><ellipse class="vd" cx="110" cy="62" rx="100" ry="45"/><ellipse class="vl" cx="110" cy="62" rx="78" ry="33"/><ellipse class="vc" cx="110" cy="62" rx="26" ry="11"/><circle class="vn" cx="188" cy="62" r="5"/><circle class="vn" cx="165" cy="85" r="5"/><circle class="vn" cx="110" cy="95" r="5"/><circle class="vn" cx="55" cy="85" r="5"/><circle class="vn" cx="32" cy="62" r="5"/><circle class="vn" cx="55" cy="39" r="5"/><circle class="vn" cx="110" cy="29" r="5"/><circle class="vn" cx="165" cy="39" r="5"/><circle class="visit-run vt2" cx="110" cy="62" r="8"/></svg>
+<b>Guided tour</b><small>The robot shows you around all 8 areas in about a minute.</small></button>
+<button class="visit-opt" type="button" id="visit-free"><svg class="visit-map" viewBox="0 0 220 120" aria-hidden="true"><ellipse class="vd" cx="110" cy="62" rx="100" ry="45"/><ellipse class="vl" cx="110" cy="62" rx="78" ry="33"/><path class="vl" d="M110 17v10M110 97v10M10 62h12M198 62h12"/><g transform="translate(110 62) scale(1 .6)"><g class="visit-needle"><path class="vg" d="M0-52 12 0H-12Z"/><path class="vs" d="M0 52 12 0H-12Z"/></g><circle class="vc" r="6"/></g></svg>
+<b>On my own</b><small>Explore at your own pace.</small></button>
+</div>
+<div class="visit-foot">
+<label class="visit-skip"><input type="checkbox" id="visit-skip" checked><i aria-hidden="true"></i>Do not show again</label>
 <p class="visit-note">You can start the guided tour at any time.</p>
+</div>
 </div>
 </div>
 <div class="guide" id="guide" role="region" aria-label="Guided tour" hidden>
