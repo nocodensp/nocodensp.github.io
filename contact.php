@@ -1,6 +1,7 @@
 <?php
 // Formulaire de contact de nspsenegal.com : envoie le message à la boîte de NSP.
-// Réponse JSON : {"ok": true} ou {"ok": false, "error": "champs|trop|envoi|refus"}.
+// Réponse JSON : {"ok": true} ou {"ok": false, "error": "champs|trop|envoi|refus|jeton|liens"}.
+// GET ?jeton : donne un laissez-passer signé, valable une fois, demandé quand un visiteur commence à écrire.
 declare(strict_types=1);
 ini_set('display_errors', '0');
 
@@ -11,6 +12,9 @@ define('TO', base64_decode('bm9jb2Rlc29sdXRpb25wcm92aWRlcnNAZ21haWwuY29t'));
 const ORIGINS = ['https://nspsenegal.com', 'https://www.nspsenegal.com', 'https://nocodensp.github.io'];
 const MAX_SENDS = 8;      // envois par visiteur
 const WINDOW = 600;       // en 10 minutes
+const MAX_HOUR = 60;      // envois par heure, tous visiteurs confondus : la boîte ne peut pas être noyée
+const PASS_MIN = 3;       // personne n'écrit un message en moins de 3 secondes
+const PASS_MAX = 7200;
 
 function reply(int $code, array $data): void {
     http_response_code($code);
@@ -26,6 +30,53 @@ header('Vary: Origin');
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 if (in_array($origin, ORIGINS, true)) {
     header('Access-Control-Allow-Origin: ' . $origin);
+}
+/** Clé secrète, créée une fois sur le serveur, hors du site et hors du dépôt public. */
+function secret(): ?string {
+    foreach ([dirname((string) ($_SERVER['DOCUMENT_ROOT'] ?? '')), sys_get_temp_dir()] as $dir) {
+        if ($dir === '' || $dir === '.' || $dir === '/') continue;
+        $file = $dir . '/.nsp-cle';
+        $key = @file_get_contents($file);
+        if (is_string($key) && strlen($key) === 64) return $key;
+        $key = bin2hex(random_bytes(32));
+        $h = @fopen($file, 'x');
+        if ($h) {
+            fwrite($h, $key);
+            fclose($h);
+            @chmod($file, 0600);
+            return $key;
+        }
+    }
+    return null; // dossier non accessible : les autres protections restent
+}
+/** Le laissez-passer est-il authentique, ni trop récent ni trop vieux, et encore jamais utilisé ? */
+function passOk(string $pass): bool {
+    $key = secret();
+    if ($key === null) return true;
+    if (!preg_match('/^(\d{10})\.([0-9a-f]{24})\.([0-9a-f]{64})$/', $pass, $m)) return false;
+    if (!hash_equals(hash_hmac('sha256', $m[1] . '.' . $m[2], $key), $m[3])) return false;
+    $age = time() - (int) $m[1];
+    if ($age < PASS_MIN || $age > PASS_MAX) return false;
+    $dir = sys_get_temp_dir() . '/nsp-jetons';
+    if (!is_dir($dir)) @mkdir($dir, 0700);
+    foreach (random_int(1, 20) === 1 ? (glob($dir . '/*') ?: []) : [] as $old) {
+        if (@filemtime($old) < time() - PASS_MAX) @unlink($old);
+    }
+    $used = $dir . '/' . $m[2];
+    if (is_file($used)) return false;
+    $h = @fopen($used, 'x');
+    if ($h) fclose($h);
+    return $h !== false || !is_dir($dir);
+}
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && isset($_GET['jeton'])) {
+    $site = $_SERVER['HTTP_SEC_FETCH_SITE'] ?? 'same-origin';
+    if ($origin !== '' ? !in_array($origin, ORIGINS, true) : $site !== 'same-origin') {
+        reply(403, ['ok' => false, 'error' => 'refus']);
+    }
+    $key = secret();
+    $head = time() . '.' . bin2hex(random_bytes(12));
+    reply(200, ['ok' => true, 'jeton' => $key === null ? '' : $head . '.' . hash_hmac('sha256', $head, $key)]);
 }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
@@ -51,6 +102,11 @@ if (field('site_web', 200) !== '') {
     reply(200, ['ok' => true]);
 }
 
+// Rien d'autre que les champs du formulaire, et rien de démesuré.
+if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 60000 || count($_POST) > 12 || $_FILES) {
+    reply(413, ['ok' => false, 'error' => 'refus']);
+}
+
 $nom = field('nom', 120);
 $entreprise = field('entreprise', 120);
 $email = field('email', 200);
@@ -60,6 +116,15 @@ $message = field('message', 5000, true);
 
 if ($nom === '' || $besoin === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     reply(422, ['ok' => false, 'error' => 'champs']);
+}
+
+// Publicité : trop de liens, du code de mise en forme, ou une adresse web à la place du nom.
+$links = preg_match_all('~(https?://|\bwww\.)\S+~i', $message);
+if ($links > 2 || preg_match('~\[(url|link)|<a\s|<script|</~i', $message) || preg_match('~https?://|www\.~i', $nom . $entreprise)) {
+    reply(422, ['ok' => false, 'error' => 'liens']);
+}
+if (!passOk(field('jeton', 120))) {
+    reply(403, ['ok' => false, 'error' => 'jeton']);
 }
 
 // Si l'adresse de réception ne peut pas recevoir d'e-mails, on le dit au lieu de perdre le message.
@@ -79,6 +144,23 @@ if (count($past) >= MAX_SENDS) {
 }
 $past[] = $now;
 @file_put_contents($file, implode(',', $past), LOCK_EX);
+
+// Limite générale, puis message identique déjà reçu dans l'heure (double clic) : inutile de l'envoyer deux fois.
+$all = sys_get_temp_dir() . '/nsp-contact-heure';
+$hour = [];
+foreach (explode("\n", (string) @file_get_contents($all)) as $line) {
+    $x = explode(' ', $line);
+    if (count($x) === 2 && (int) $x[0] > $now - 3600) $hour[$x[1]] = (int) $x[0];
+}
+$same = hash('sha256', $email . "\n" . $message);
+if (isset($hour[$same])) {
+    reply(200, ['ok' => true]);
+}
+if (count($hour) >= MAX_HOUR) {
+    reply(429, ['ok' => false, 'error' => 'trop']);
+}
+$hour[$same] = $now;
+@file_put_contents($all, implode("\n", array_map(fn (string $k, int $t): string => "$t $k", array_keys($hour), $hour)), LOCK_EX);
 
 date_default_timezone_set('Africa/Dakar');
 $date = date('d/m/Y à H:i');

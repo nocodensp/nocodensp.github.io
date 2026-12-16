@@ -1,403 +1,339 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Digital agency in Dakar, Senegal: websites, apps, SEO | NSP</title>
-  <meta name="description" content="NSP, a digital agency in Dakar, Senegal, builds your website, your app and your visibility on Google. Tour our 3D headquarters and see nine real projects.">
-  <meta name="theme-color" content="#EAF3FF">
-  <meta property="og:title" content="NSP, digital agency in Dakar, Senegal">
-  <meta property="og:description" content="Tour our headquarters in 3D: from website to app, digital products made to measure.">
-  <meta property="og:image" content="https://nspsenegal.com/brand/partage.jpg">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="NSP">
-  <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:url" content="https://nspsenegal.com/en/">
-  <link rel="canonical" href="https://nspsenegal.com/en/">
-  <link rel="alternate" hreflang="fr" href="https://nspsenegal.com/">
-  <link rel="alternate" hreflang="en" href="https://nspsenegal.com/en/">
-  <link rel="alternate" hreflang="x-default" href="https://nspsenegal.com/">
-  
-  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/brand/mascotte.webp" as="image" type="image/webp">
-  <script>
-    // Theme before first paint (no flash): light unless the visitor chose dark
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('nsp-theme2'); } catch (e) {}
-      if (t !== 'dark') t = 'light';
-      document.documentElement.dataset.theme = t;
-      // Crossing to and from the other pages (src/holo.css)
-      ['pagereveal', 'pageswap'].forEach(function (n) {
-        addEventListener(n, function (e) {
-          var v = e.viewTransition, d = document, no = function () {};
-          if (!v) return;
-          d.documentElement.classList.add('crossing');
-          if (n === 'pageswap') { var w = d.body.classList.contains('in-detail') ? d.querySelector('.detail') : d.querySelector('.panel.in'); if (w) w.classList.add('crossing-pane'); }
-          v.ready.catch(no);
-          v.finished.catch(no).then(function () { d.documentElement.classList.remove('crossing'); var w = d.querySelector('.crossing-pane'); if (w) w.classList.remove('crossing-pane'); });
-        });
-      });
-      // Coming back from another page: no splash, the island is there at once and the 3D follows
-      var seen = null;
-      try { seen = sessionStorage.getItem('nsp-vu'); } catch (e) {}
-      if (seen) {
-        document.documentElement.classList.add('back');
-        [(document.documentElement.lang === 'en' ? '/lite/en/z' : '/lite/z'), '/lite/b'].forEach(function (u) {
-          var z = (location.hash.match(/^#zone-([0-7])$/) || [0, 0])[1], l = document.createElement('link');
-          l.rel = 'preload'; l.as = 'image'; l.href = u + z + '-' + t + '.webp'; document.head.appendChild(l);
-        });
-      }
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
-  <link id="fonts-css" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
-  <script>(function(){var q=location.search,n=navigator,c=n.connection||{},s=null;try{s=localStorage.getItem('nsp-mode')}catch(e){}
-if(!/[?&]3d/.test(q)&&(/[?&]lite/.test(q)||/^lite/.test(s||'')||(s!=='3d'&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')||(n.deviceMemory||8)<=2||(n.hardwareConcurrency||8)<=2))))return;
-["three.module-1i3IbaEH.js","three.core-DSrHsnE-.js","EffectComposer-B0YvePsN.js","ShaderPass-7TDIaZDx.js","Pass-DqX25y50.js","RenderPass-DOd3UJ_1.js","OutputPass-CtaXKzGu.js","RoomEnvironment-BmVhX9bi.js","world-CR3XAOMu.js","fuse-oT3wN8ro.js","textures-C9XHttYr.js","mascot-BeSNwip6.js"].forEach(function(f){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href='/assets/'+f;document.head.appendChild(l)})})()</script>
-  <script type="module" crossorigin src="/assets/main-ChjYC46x.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-Caa7mYmt.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital agency in Dakar, Senegal: websites, apps, SEO | NSP</title>
+<meta name="description" content="NSP, a digital agency in Dakar, Senegal, builds your website, your app and your visibility on Google. Tour our 3D headquarters and see nine real projects.">
+<meta name="theme-color" content="#EAF3FF">
+<meta property="og:title" content="NSP, digital agency in Dakar, Senegal">
+<meta property="og:description" content="Tour our headquarters in 3D: from website to app, digital products made to measure.">
+<meta property="og:image" content="https://nspsenegal.com/brand/partage.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NSP">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://nspsenegal.com/en/">
+<link rel="canonical" href="https://nspsenegal.com/en/">
+<link rel="alternate" hreflang="fr" href="https://nspsenegal.com/">
+<link rel="alternate" hreflang="en" href="https://nspsenegal.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://nspsenegal.com/">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/brand/mascotte.webp" as="image" type="image/webp">
+<script>(function(){(function(){var e=null;try{e=localStorage.getItem(`nsp-theme2`)}catch{}e!==`dark`&&(e=`light`),document.documentElement.dataset.theme=e,[`pagereveal`,`pageswap`].forEach(function(e){addEventListener(e,function(t){var n=t.viewTransition,r=document,i=function(){};if(n){if(r.documentElement.classList.add(`crossing`),e===`pageswap`){var a=r.body.classList.contains(`in-detail`)?r.querySelector(`.detail`):r.querySelector(`.panel.in`);a&&a.classList.add(`crossing-pane`)}n.ready.catch(i),n.finished.catch(i).then(function(){r.documentElement.classList.remove(`crossing`);var e=r.querySelector(`.crossing-pane`);e&&e.classList.remove(`crossing-pane`)})}})});var t=null;try{t=sessionStorage.getItem(`nsp-vu`)}catch{}t&&(document.documentElement.classList.add(`back`),[document.documentElement.lang===`en`?`/lite/en/z`:`/lite/z`,`/lite/b`].forEach(function(t){var n=(location.hash.match(/^#zone-([0-7])$/)||[0,0])[1],r=document.createElement(`link`);r.rel=`preload`,r.as=`image`,r.href=t+n+`-`+e+`.webp`,document.head.appendChild(r)}))})()})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link id="fonts-css" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
+<script>(function(){(function(){var e=location.search,t=navigator,n=t.connection||{},r=null;try{r=localStorage.getItem(`nsp-mode`)}catch{}!/[?&]3d/.test(e)&&(/[?&]lite/.test(e)||/^lite/.test(r||``)||r!==`3d`&&(n.saveData||/(^|-)2g$/.test(n.effectiveType||``)||(t.deviceMemory||8)<=2||(t.hardwareConcurrency||8)<=2))||[`three.module-1i3IbaEH.js`,`three.core-DSrHsnE-.js`,`EffectComposer-B0YvePsN.js`,`ShaderPass-7TDIaZDx.js`,`Pass-DqX25y50.js`,`RenderPass-DOd3UJ_1.js`,`OutputPass-CtaXKzGu.js`,`RoomEnvironment-BmVhX9bi.js`,`world-BRCI9p3d.js`,`fuse-8HoPWyxz.js`,`textures-C9XHttYr.js`,`mascot-DqzNWrfg.js`].forEach(function(e){var t=document.createElement(`link`);t.rel=`modulepreload`,t.crossOrigin=``,t.href=`/assets/`+e,document.head.appendChild(t)})})()})();</script>
+<script type="module" crossorigin src="/assets/main-D_yL-WM6.js"></script>
+<link rel="stylesheet" crossorigin href="/assets/main-Caa7mYmt.css">
 </head>
 <body>
-  <a class="skip" href="#zone-0">Skip to content</a>
-
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <!-- Mode léger : une image fixe par zone, avec les mêmes points cliquables -->
-  <div class="lite-stage" id="lite-stage"></div>
-  <div class="mode-toast" id="mode-toast" role="status" hidden>
-    <p id="mode-toast-text"></p>
-    <button class="btn btn-ghost" id="mode-toast-3d" type="button">Try the 3D</button>
-    <button class="mode-toast-x" id="mode-toast-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </div>
-  <div class="bg" aria-hidden="true"><i class="bg-aurora"></i><i class="bg-grid"></i><i class="bg-stars"></i><i class="bg-sun"></i><i class="bg-moon"></i></div>
-
-  <!-- Démarrage -->
-  <div id="loader" role="status">
-    <img class="splash-bot" src="/brand/mascotte.webp" alt="" width="382" height="331">
-    <div class="splash-row" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <p id="splash-text">Starting up…</p>
-  </div>
-  <!-- Si la 3D tarde, l'image de l'île prend la place de l'écran de démarrage et ceci l'annonce -->
-  <div class="boot-pill" id="boot-pill" role="status"><span id="boot-text">Getting the 3D ready</span><i aria-hidden="true"><b id="boot-fill"></b></i></div>
-
-  <!-- Barre du haut : logo, zones, devis -->
-  <header class="topbar">
-    <button class="brand" type="button" data-go="0" aria-label="NSP, back to the start">
-      <span class="brand-card"><img src="/brand/logo-symbole.webp" alt="" width="205" height="192"></span>
-    </button>
-    <nav class="tabs-nav glass" aria-label="Areas of the HQ">
-      <ol id="tabs">
-        <li><button type="button" data-go="0"><i>00</i>Home</button></li>
-        <li><button type="button" data-go="1"><i>01</i>About</button></li>
-        <li><button type="button" data-go="2"><i>02</i>Factory</button></li>
-        <li><button type="button" data-go="3"><i>03</i>Strategy</button></li>
-        <li><button type="button" data-go="4"><i>04</i>Studio</button></li>
-        <li><button type="button" data-go="5"><i>05</i>Projects</button></li>
-        <li><button type="button" data-go="6"><i>06</i>Academia</button></li>
-        <li><button type="button" data-go="7"><i>07</i>Contact</button></li>
-      </ol>
-      <span class="tab-ink" id="tab-ink" aria-hidden="true"></span>
-    </nav>
-    <div class="top-actions">
-      <button class="theme-btn glass" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
-        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
-      </button>
-      <button class="theme-btn glass mode-btn" id="mode-btn" type="button" aria-pressed="false" aria-label="Switch to light version" title="3D or light version">
-        <svg class="i-cube" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v0M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
-        <svg class="i-flat" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m3.5 15 5-4 4 3 3-2 5 4"/></svg>
-      </button>
-      <a class="theme-btn glass lang-btn" id="lang-btn" href="/" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
-      <button class="btn btn-primary btn-cta" type="button" data-go="7" aria-label="Request a quote"><span class="cta-long">Request a quote</span><span class="cta-short">Quote</span></button>
-    </div>
-  </header>
-
-  <!-- Contenu : une section par zone du QG -->
-  <main id="zones">
-    <section class="zone" id="zone-0" aria-labelledby="t0">
-      <div class="panel glass">
-        <p class="kicker mono"><span class="dot"></span>NSP · No Code Solutions Provider</p>
-        <h1 id="t0"><span class="hero-title">Grow<span>.</span></span> <span class="hero-sub">Digital agency in Dakar: websites, apps and marketing made to measure.</span></h1>
-        <p>We help companies go digital with tools that are quick to launch and easy to use. From your website to your app, we also simplify the way your teams work.</p>
-        <div class="row">
-          <button class="btn btn-primary" type="button" data-go="1">Tour the HQ <span aria-hidden="true">→</span></button>
-          <button class="btn btn-ghost btn-tour" type="button" data-tour><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>Guided tour</button>
-          <button class="btn btn-ghost" type="button" data-overview>Overview</button>
-        </div>
-        <ol class="pillars-mini">
-          <li><b>01</b> Custom tools</li>
-          <li><b>02</b> Process improvement &amp; automation</li>
-          <li><b>03</b> Digital consulting &amp; strategy</li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="zone" id="zone-1" aria-labelledby="t1">
-      <div class="panel glass">
-        <p class="kicker mono"><span class="dot"></span>Area 01 · About us</p>
-        <h2 id="t1">Making digital simple and effective.</h2>
-        <p>NSP started from a simple observation: companies need digital tools that adapt to them, without technical complexity. Our clients launch quickly, and what they launch lasts. Support and quality come first in every project.</p>
-        <div class="tabs" role="group" aria-label="Our story in 4 points">
-          <button type="button" class="chip" data-pillar="0" aria-pressed="false">Accessibility</button>
-          <button type="button" class="chip" data-pillar="1" aria-pressed="false">Innovation</button>
-          <button type="button" class="chip" data-pillar="2" aria-pressed="false">Support</button>
-          <button type="button" class="chip" data-pillar="3" aria-pressed="false">Results</button>
-        </div>
-        <p class="card pillar-text" id="pillar-text">Our story in 4 pillars: pick one and it lights up in the room.</p>
-        <dl class="stats">
-          <div><dt>Years of expertise</dt><dd>7</dd></div>
-          <div><dt>Satisfied clients</dt><dd>70<span>+</span></dd></div>
-        </dl>
-        <ul class="team" aria-label="Management team">
-          <li><span class="avatar">AD</span><span><b>Alioune DIEDHIOU</b>CEO / Agentic AI</span></li>
-          <li><span class="avatar">GG</span><span><b>Guillaume Birame GOMIS</b>Project manager &amp; head of tech</span></li>
-          <li><span class="avatar">FD</span><span><b>Faustin Yannick DIATTA</b>Marketing manager</span></li>
-          <li><span class="avatar">AD</span><span><b>Abdina DIEDHIOU</b>No-code developer</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="zone" id="zone-2" aria-labelledby="t2">
-      <div class="panel glass">
-        <p class="kicker mono"><span class="dot"></span>Area 02 · Digital solutions</p>
-        <h2 id="t2">The NSP factory.</h2>
-        <p>Tools that fit your business and grow with it, without a long development project. Choose a production line: the robot arms assemble it block by block on the giant screen.</p>
-        <div class="mods" role="group" aria-label="Production lines">
-          <button type="button" class="chip" data-line="0" aria-pressed="true">Business app</button>
-          <button type="button" class="chip" data-line="1" aria-pressed="false">Digital platform</button>
-          <button type="button" class="chip" data-line="2" aria-pressed="false">Website</button>
-          <button type="button" class="chip" data-line="3" aria-pressed="false">Automation</button>
-        </div>
-        <p class="card" id="line-text"></p>
-        <ul class="pills small-pills" aria-label="Benefits">
-          <li>Faster launch</li><li>Controlled costs</li><li>Scalable and flexible</li><li>You stay in control</li><li>Support from start to finish</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="zone" id="zone-3" aria-labelledby="t3">
-      <div class="panel glass">
-        <p class="kicker mono"><span class="dot"></span>Area 03 · The agency</p>
-        <h2 id="t3">Strategy &amp; support.</h2>
-        <div class="tabs" role="tablist" aria-label="Strategy services">
-          <button type="button" role="tab" class="chip" data-seg="0" aria-selected="true" id="tab-0" aria-controls="seg-panel">Marketing &amp; launch</button>
-          <button type="button" role="tab" class="chip" data-seg="1" aria-selected="false" id="tab-1" aria-controls="seg-panel">Consulting</button>
-          <button type="button" role="tab" class="chip" data-seg="2" aria-selected="false" id="tab-2" aria-controls="seg-panel">SEO &amp; Google Ads</button>
-        </div>
-        <div class="card" role="tabpanel" id="seg-panel" aria-labelledby="tab-0">
-          <h3 id="seg-title"></h3>
-          <p id="seg-text"></p>
-          <ol class="steps" id="seg-steps"></ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="zone" id="zone-4" aria-labelledby="t4">
-      <div class="panel glass">
-        <p class="kicker mono"><span class="dot"></span>Area 04 · The studio</p>
-        <h2 id="t4">Identity &amp; communication.</h2>
-        <div class="stack">
-          <article class="card"><h3>Logo &amp; brand guidelines</h3><p>A logo people recognise and remember; full guidelines (typefaces, colours, rules, icons); versions for business cards, presentations, social media and your website.</p></article>
-          <article class="card"><h3>Video presentation</h3><p>Concept, script, production, editing and graphics: company videos, explainers, demos, short formats and launch videos.</p></article>
-          <article class="card"><h3>Social media kit</h3><p>Templates for posts, carousels, stories and reels; banners for LinkedIn, Instagram, Facebook and YouTube; each one designed for its platform.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="zone" id="zone-5" aria-labelledby="t5">
-      <div class="panel glass">
-        <p class="kicker mono"><span class="dot"></span>Area 05 · Project lab</p>
-        <h2 id="t5">Our case studies.</h2>
-        <div class="projects" role="group" aria-label="Projects">
-          <button type="button" class="chip proj" data-proj="0" aria-pressed="true"><b>Wetio</b><span class="mono">Business</span></button>
-          <button type="button" class="chip proj" data-proj="1" aria-pressed="false"><b>Reparek</b><span class="mono">Digital transformation</span></button>
-          <button type="button" class="chip proj" data-proj="2" aria-pressed="false"><b>Yéex Ñàkk</b><span class="mono">Retail</span></button>
-          <button type="button" class="chip proj" data-proj="3" aria-pressed="false"><b>IAB Connect</b><span class="mono">Training</span></button>
-          <button type="button" class="chip proj" data-proj="4" aria-pressed="false"><b>Nasaly</b><span class="mono">Training</span></button>
-          <button type="button" class="chip proj" data-proj="5" aria-pressed="false"><b>Sunu Livraison</b><span class="mono">Digital transformation</span></button>
-          <button type="button" class="chip proj" data-proj="6" aria-pressed="false"><b>Sunu Tontine</b><span class="mono">Finance</span></button>
-          <button type="button" class="chip proj" data-proj="7" aria-pressed="false"><b>SenBoutique</b><span class="mono">Finance</span></button>
-          <button type="button" class="chip proj" data-proj="8" aria-pressed="false"><b>Sunu Services</b><span class="mono">Business</span></button>
-        </div>
-        <article class="card proj-card" aria-live="polite"><h3 id="proj-title"></h3><p id="proj-text"></p><p class="mono tech" id="proj-cat"></p></article>
-      </div>
-    </section>
-
-    <section class="zone" id="zone-6" aria-labelledby="t6">
-      <div class="panel glass">
-        <p class="kicker mono"><span class="dot"></span>Area 06 · NSP Academia &amp; blog</p>
-        <h2 id="t6">Learn no-code.</h2>
-        <p class="soon"><span aria-hidden="true"></span>In preparation · opening soon</p>
-        <p>Coming soon: courses to master no-code tools and build on your own. App creation, automation, design, social media.</p>
-        <ul class="pills">
-          <li>App creation</li><li>Automation</li><li>Design</li><li>Social media</li>
-        </ul>
-        <h3>Our articles</h3>
-        <ul class="articles">
-          <li><span class="mono">Digital transformation</span>No-code: a strategic way to speed up digital transformation</li>
-          <li><span class="mono">Innovation &amp; performance</span>Why companies save time with no-code tools</li>
-          <li><span class="mono">UI/UX</span>From idea to product: how to launch an app without coding</li>
-          <li><span class="mono">Website</span>Workflow, automation and performance: building processes that work</li>
-        </ul>
-        <button class="btn btn-primary" type="button" data-go="7">Tell me when it opens</button>
-      </div>
-    </section>
-
-    <section class="zone" id="zone-7" aria-labelledby="t7">
-      <div class="panel glass">
-        <p class="kicker mono"><span class="dot"></span>Area 07 · Contact</p>
-        <h2 id="t7">Let's talk about your project.</h2>
-        <div class="form-box" id="form-box">
-        <form class="form" id="contact-form" novalidate>
-          <div class="form-row">
-            <label>Full name<input name="nom" type="text" autocomplete="name" required></label>
-            <label>Company<input name="entreprise" type="text" autocomplete="organization"></label>
-          </div>
-          <div class="form-row">
-            <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
-            <label>Phone<input name="telephone" type="tel" autocomplete="tel"></label>
-          </div>
-          <label>What you need<select name="besoin" required>
-            <option value="">Choose a service</option>
-            <option>Digital solutions (app, platform, website, automation)</option>
-            <option>Marketing strategy &amp; product launch</option>
-            <option>Consulting &amp; support</option>
-            <option>SEO &amp; Google Ads</option>
-            <option>Logo &amp; brand guidelines</option>
-            <option>Video presentation</option>
-            <option>Social media kit</option>
-            <option>Training with NSP Academia</option>
-          </select></label>
-          <label>Your message<textarea name="message" rows="2" maxlength="5000" required></textarea></label>
-          <label class="form-trap" aria-hidden="true">Leave empty<input name="site_web" type="text" tabindex="-1" autocomplete="off"></label>
-          <button class="btn btn-primary btn-send" type="submit">
-            <span class="send-ico" aria-hidden="true">
-              <svg class="i-plane" viewBox="0 0 24 24"><path d="M20.5 3.5 10 14M20.5 3.5 14 20.5 10 14l-6.5-4 17-6.5Z"/></svg>
-              <i class="send-spin"></i>
-              <svg class="i-retry" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 3.5V8H15"/></svg>
-            </span>
-            <span id="send-label">Send a message</span>
-          </button>
-          <p class="form-status small" id="form-status" role="status"></p>
-        </form>
-        <div class="form-done" id="form-done" tabindex="-1" hidden>
-          <svg class="done-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="m20 33 8.5 8.5L45 24"/></svg>
-          <h3 id="done-title"></h3>
-          <p id="done-text"></p>
-          <button class="btn btn-ghost" type="button" id="done-again">Write another message</button>
-        </div>
-        </div>
-        <address class="contact mono">
-          <a href="tel:+221762009857">+221 76 200 98 57</a>
-          <a href="mailto:nocodesolutionproviders@gmail.com">nocodesolutionproviders@gmail.com</a>
-          <span>Dakar, Keur Massar</span>
-        </address>
-        <p class="pages"><a href="/en/services/">All our services</a><a href="/en/work/">Our work</a><a href="/en/about/">About</a></p>
-        <p class="legal mono">© 2026 NSP — No Code Solutions Provider</p>
-      </div>
-    </section>
-  </main>
-
-  <!-- Étiquettes des zones, posées sur l'île -->
-  <div id="pins" aria-hidden="true"></div>
-  <!-- Repères pulsants sur les objets cliquables de la zone visitée -->
-  <div id="hotspots" class="hotspots"></div>
-  <!-- Bulle du robot, qui le suit -->
-  <div id="bubble" class="bubble" aria-live="polite"></div>
-
-  <!-- Visite : au choix, seul ou guidé par le robot -->
-  <div class="visit" id="visit" role="dialog" aria-modal="true" aria-labelledby="visit-title" hidden>
-    <div class="visit-card">
-      <img class="visit-bot" src="/brand/mascotte.webp" alt="" width="382" height="331">
-      <h2 id="visit-title">How would you like to tour the HQ?</h2>
-      <button class="visit-opt visit-opt-main" type="button" id="visit-guided">
-        <span class="visit-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></span>
-        <span><b>Guided tour</b><small>The robot shows you around all 8 areas in about a minute.</small></span>
-      </button>
-      <button class="visit-opt" type="button" id="visit-free">
-        <span class="visit-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span>
-        <span><b>On my own</b><small>Explore at your own pace.</small></span>
-      </button>
-      <p class="visit-note">You can start the guided tour at any time.</p>
-    </div>
-  </div>
-  <div class="guide" id="guide" role="region" aria-label="Guided tour" hidden>
-    <img class="guide-bot" src="/brand/mascotte.webp" alt="" width="382" height="331">
-    <div class="guide-body">
-      <p class="guide-step mono" id="guide-step">Stop 1 / 8</p>
-      <p class="guide-text" id="guide-text" aria-live="polite"></p>
-      <span class="guide-bar" aria-hidden="true"><i id="guide-bar"></i></span>
-    </div>
-    <div class="guide-ctl">
-      <button type="button" id="guide-pause" aria-label="Pause"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></button>
-      <button type="button" id="guide-next" aria-label="Next stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 7 7-7 7M17 5v14"/></svg></button>
-      <button type="button" id="guide-stop" aria-label="End the tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
-  </div>
-  <!-- Bulle « Explorer » sur les objets cliquables -->
-  <div id="hint" class="hint" aria-hidden="true"><span class="mono">Explore ▸</span><b></b></div>
-  <!-- Titre affiché pendant le passage du portail -->
-  <div id="warp-label" class="warp-label" aria-hidden="true"><span class="mono"></span><b></b></div>
-
-  <!-- Espace détaillé : ouvert en cliquant un objet de l'île -->
-  <aside id="detail" class="detail" aria-hidden="true" aria-labelledby="detail-title">
-    <div class="detail-top">
-      <button type="button" class="btn btn-ghost detail-back" id="detail-back"><span aria-hidden="true">←</span> Back to the HQ</button>
-      <span class="mono detail-code" id="detail-code"></span>
-    </div>
-    <div class="detail-body" id="detail-body" data-lenis-prevent></div>
-  </aside>
-
-  <!-- Vue d'ensemble (grand écran) : composer son projet, les zones concernées s'allument sur l'île -->
-  <aside class="compose glass" id="compose" aria-labelledby="compose-title" data-lenis-prevent>
-    <h2 id="compose-title">Build your project.</h2>
-    <p class="compose-lead">Choose what you need: the right teams light up on the island.</p>
-    <div class="compose-needs" id="compose-needs" role="group" aria-label="What you need"></div>
-    <div class="compose-plan" id="compose-plan" aria-live="polite"></div>
-    <button class="btn btn-primary" type="button" id="compose-send" disabled>Request this quote</button>
-  </aside>
-
-  <div class="dock">
-    <button class="btn btn-ghost glass dock-btn" type="button" data-overview aria-pressed="false">
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3L18.8 8 12 11.7 5.2 8 12 4.3ZM5 9.7l6 3.3v6.7l-6-3.3V9.7Zm8 10V13l6-3.3v6.7l-6 3.3Z" fill="currentColor"/></svg>
-      <span id="dock-label">Overview</span>
-    </button>
-    <div class="progress" aria-hidden="true"><span id="progress"></span></div>
-  </div>
-
-  <!-- Mobile : barre de commande et plan du QG -->
-  <nav class="mnav" id="mnav" aria-label="Areas of the HQ" data-lenis-prevent-touch>
-    <div class="dial" id="dial">
-      <span class="dial-notch" aria-hidden="true"></span>
-      <div class="dial-ring" id="dial-ring"></div>
-    </div>
-    <button class="mnav-now" id="mnav-now" type="button" aria-expanded="false" aria-controls="qmap">
-      <b id="mnav-name">Home</b>
-      <span class="mono"><span id="mnav-code">00 / 07</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 14 5-5 5 5"/></svg>Map</span>
-    </button>
-  </nav>
-  <div class="qmap" id="qmap" role="dialog" aria-modal="true" aria-labelledby="qmap-title" hidden>
-    <div class="qmap-sheet">
-      <div class="qmap-head">
-        <p class="mono" id="qmap-title">Map of the HQ</p>
-        <button class="qmap-close" type="button" data-close-map aria-label="Close the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </div>
-      <div class="qmap-island">
-        <span class="qmap-ring" aria-hidden="true"></span>
-        <div class="qmap-nodes" id="qmap-nodes"></div>
-      </div>
-      <div class="qmap-actions">
-        <button class="btn btn-primary btn-tour" type="button" data-tour><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>Guided tour</button>
-        <button class="btn btn-ghost qmap-ov" id="qmap-overview" type="button">The whole island in 3D</button>
-      </div>
-    </div>
-  </div>
-
+<a class="skip" href="#zone-0">Skip to content</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="lite-stage" id="lite-stage"></div>
+<div class="mode-toast" id="mode-toast" role="status" hidden>
+<p id="mode-toast-text"></p>
+<button class="btn btn-ghost" id="mode-toast-3d" type="button">Try the 3D</button>
+<button class="mode-toast-x" id="mode-toast-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="bg" aria-hidden="true"><i class="bg-aurora"></i><i class="bg-grid"></i><i class="bg-stars"></i><i class="bg-sun"></i><i class="bg-moon"></i></div>
+<div id="loader" role="status">
+<img class="splash-bot" src="/brand/mascotte.webp" alt="" width="382" height="331">
+<div class="splash-row" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<p id="splash-text">Starting up…</p>
+</div>
+<div class="boot-pill" id="boot-pill" role="status"><span id="boot-text">Getting the 3D ready</span><i aria-hidden="true"><b id="boot-fill"></b></i></div>
+<header class="topbar">
+<button class="brand" type="button" data-go="0" aria-label="NSP, back to the start">
+<span class="brand-card"><img src="/brand/logo-symbole.webp" alt="" width="205" height="192"></span>
+</button>
+<nav class="tabs-nav glass" aria-label="Areas of the HQ">
+<ol id="tabs">
+<li><button type="button" data-go="0"><i>00</i>Home</button></li>
+<li><button type="button" data-go="1"><i>01</i>About</button></li>
+<li><button type="button" data-go="2"><i>02</i>Factory</button></li>
+<li><button type="button" data-go="3"><i>03</i>Strategy</button></li>
+<li><button type="button" data-go="4"><i>04</i>Studio</button></li>
+<li><button type="button" data-go="5"><i>05</i>Projects</button></li>
+<li><button type="button" data-go="6"><i>06</i>Academia</button></li>
+<li><button type="button" data-go="7"><i>07</i>Contact</button></li>
+</ol>
+<span class="tab-ink" id="tab-ink" aria-hidden="true"></span>
+</nav>
+<div class="top-actions">
+<button class="theme-btn glass" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+</button>
+<button class="theme-btn glass mode-btn" id="mode-btn" type="button" aria-pressed="false" aria-label="Switch to light version" title="3D or light version">
+<svg class="i-cube" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v0M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+<svg class="i-flat" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m3.5 15 5-4 4 3 3-2 5 4"/></svg>
+</button>
+<a class="theme-btn glass lang-btn" id="lang-btn" href="/" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+<button class="btn btn-primary btn-cta" type="button" data-go="7" aria-label="Request a quote"><span class="cta-long">Request a quote</span><span class="cta-short">Quote</span></button>
+</div>
+</header>
+<main id="zones">
+<section class="zone" id="zone-0" aria-labelledby="t0">
+<div class="panel glass">
+<p class="kicker mono"><span class="dot"></span>NSP · No Code Solutions Provider</p>
+<h1 id="t0"><span class="hero-title">Grow<span>.</span></span> <span class="hero-sub">Digital agency in Dakar: websites, apps and marketing made to measure.</span></h1>
+<p>We help companies go digital with tools that are quick to launch and easy to use. From your website to your app, we also simplify the way your teams work.</p>
+<div class="row">
+<button class="btn btn-primary" type="button" data-go="1">Tour the HQ <span aria-hidden="true">→</span></button>
+<button class="btn btn-ghost btn-tour" type="button" data-tour><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>Guided tour</button>
+<button class="btn btn-ghost" type="button" data-overview>Overview</button>
+</div>
+<ol class="pillars-mini">
+<li><b>01</b> Custom tools</li>
+<li><b>02</b> Process improvement &amp; automation</li>
+<li><b>03</b> Digital consulting &amp; strategy</li>
+</ol>
+</div>
+</section>
+<section class="zone" id="zone-1" aria-labelledby="t1">
+<div class="panel glass">
+<p class="kicker mono"><span class="dot"></span>Area 01 · About us</p>
+<h2 id="t1">Making digital simple and effective.</h2>
+<p>NSP started from a simple observation: companies need digital tools that adapt to them, without technical complexity. Our clients launch quickly, and what they launch lasts. Support and quality come first in every project.</p>
+<div class="tabs" role="group" aria-label="Our story in 4 points">
+<button type="button" class="chip" data-pillar="0" aria-pressed="false">Accessibility</button>
+<button type="button" class="chip" data-pillar="1" aria-pressed="false">Innovation</button>
+<button type="button" class="chip" data-pillar="2" aria-pressed="false">Support</button>
+<button type="button" class="chip" data-pillar="3" aria-pressed="false">Results</button>
+</div>
+<p class="card pillar-text" id="pillar-text">Our story in 4 pillars: pick one and it lights up in the room.</p>
+<dl class="stats">
+<div><dt>Years of expertise</dt><dd>7</dd></div>
+<div><dt>Satisfied clients</dt><dd>70<span>+</span></dd></div>
+</dl>
+<ul class="team" aria-label="Management team">
+<li><span class="avatar">AD</span><span><b>Alioune DIEDHIOU</b>CEO / Agentic AI</span></li>
+<li><span class="avatar">GG</span><span><b>Guillaume Birame GOMIS</b>Project manager &amp; head of tech</span></li>
+<li><span class="avatar">FD</span><span><b>Faustin Yannick DIATTA</b>Marketing manager</span></li>
+<li><span class="avatar">AD</span><span><b>Abdina DIEDHIOU</b>No-code developer</span></li>
+</ul>
+</div>
+</section>
+<section class="zone" id="zone-2" aria-labelledby="t2">
+<div class="panel glass">
+<p class="kicker mono"><span class="dot"></span>Area 02 · Digital solutions</p>
+<h2 id="t2">The NSP factory.</h2>
+<p>Tools that fit your business and grow with it, without a long development project. Choose a production line: the robot arms assemble it block by block on the giant screen.</p>
+<div class="mods" role="group" aria-label="Production lines">
+<button type="button" class="chip" data-line="0" aria-pressed="true">Business app</button>
+<button type="button" class="chip" data-line="1" aria-pressed="false">Digital platform</button>
+<button type="button" class="chip" data-line="2" aria-pressed="false">Website</button>
+<button type="button" class="chip" data-line="3" aria-pressed="false">Automation</button>
+</div>
+<p class="card" id="line-text"></p>
+<ul class="pills small-pills" aria-label="Benefits">
+<li>Faster launch</li><li>Controlled costs</li><li>Scalable and flexible</li><li>You stay in control</li><li>Support from start to finish</li>
+</ul>
+</div>
+</section>
+<section class="zone" id="zone-3" aria-labelledby="t3">
+<div class="panel glass">
+<p class="kicker mono"><span class="dot"></span>Area 03 · The agency</p>
+<h2 id="t3">Strategy &amp; support.</h2>
+<div class="tabs" role="tablist" aria-label="Strategy services">
+<button type="button" role="tab" class="chip" data-seg="0" aria-selected="true" id="tab-0" aria-controls="seg-panel">Marketing &amp; launch</button>
+<button type="button" role="tab" class="chip" data-seg="1" aria-selected="false" id="tab-1" aria-controls="seg-panel">Consulting</button>
+<button type="button" role="tab" class="chip" data-seg="2" aria-selected="false" id="tab-2" aria-controls="seg-panel">SEO &amp; Google Ads</button>
+</div>
+<div class="card" role="tabpanel" id="seg-panel" aria-labelledby="tab-0">
+<h3 id="seg-title"></h3>
+<p id="seg-text"></p>
+<ol class="steps" id="seg-steps"></ol>
+</div>
+</div>
+</section>
+<section class="zone" id="zone-4" aria-labelledby="t4">
+<div class="panel glass">
+<p class="kicker mono"><span class="dot"></span>Area 04 · The studio</p>
+<h2 id="t4">Identity &amp; communication.</h2>
+<div class="stack">
+<article class="card"><h3>Logo &amp; brand guidelines</h3><p>A logo people recognise and remember; full guidelines (typefaces, colours, rules, icons); versions for business cards, presentations, social media and your website.</p></article>
+<article class="card"><h3>Video presentation</h3><p>Concept, script, production, editing and graphics: company videos, explainers, demos, short formats and launch videos.</p></article>
+<article class="card"><h3>Social media kit</h3><p>Templates for posts, carousels, stories and reels; banners for LinkedIn, Instagram, Facebook and YouTube; each one designed for its platform.</p></article>
+</div>
+</div>
+</section>
+<section class="zone" id="zone-5" aria-labelledby="t5">
+<div class="panel glass">
+<p class="kicker mono"><span class="dot"></span>Area 05 · Project lab</p>
+<h2 id="t5">Our case studies.</h2>
+<div class="projects" role="group" aria-label="Projects">
+<button type="button" class="chip proj" data-proj="0" aria-pressed="true"><b>Wetio</b><span class="mono">Business</span></button>
+<button type="button" class="chip proj" data-proj="1" aria-pressed="false"><b>Reparek</b><span class="mono">Digital transformation</span></button>
+<button type="button" class="chip proj" data-proj="2" aria-pressed="false"><b>Yéex Ñàkk</b><span class="mono">Retail</span></button>
+<button type="button" class="chip proj" data-proj="3" aria-pressed="false"><b>IAB Connect</b><span class="mono">Training</span></button>
+<button type="button" class="chip proj" data-proj="4" aria-pressed="false"><b>Nasaly</b><span class="mono">Training</span></button>
+<button type="button" class="chip proj" data-proj="5" aria-pressed="false"><b>Sunu Livraison</b><span class="mono">Digital transformation</span></button>
+<button type="button" class="chip proj" data-proj="6" aria-pressed="false"><b>Sunu Tontine</b><span class="mono">Finance</span></button>
+<button type="button" class="chip proj" data-proj="7" aria-pressed="false"><b>SenBoutique</b><span class="mono">Finance</span></button>
+<button type="button" class="chip proj" data-proj="8" aria-pressed="false"><b>Sunu Services</b><span class="mono">Business</span></button>
+</div>
+<article class="card proj-card" aria-live="polite"><h3 id="proj-title"></h3><p id="proj-text"></p><p class="mono tech" id="proj-cat"></p></article>
+</div>
+</section>
+<section class="zone" id="zone-6" aria-labelledby="t6">
+<div class="panel glass">
+<p class="kicker mono"><span class="dot"></span>Area 06 · NSP Academia &amp; blog</p>
+<h2 id="t6">Learn no-code.</h2>
+<p class="soon"><span aria-hidden="true"></span>In preparation · opening soon</p>
+<p>Coming soon: courses to master no-code tools and build on your own. App creation, automation, design, social media.</p>
+<ul class="pills">
+<li>App creation</li><li>Automation</li><li>Design</li><li>Social media</li>
+</ul>
+<h3>Our articles</h3>
+<ul class="articles">
+<li><span class="mono">Digital transformation</span>No-code: a strategic way to speed up digital transformation</li>
+<li><span class="mono">Innovation &amp; performance</span>Why companies save time with no-code tools</li>
+<li><span class="mono">UI/UX</span>From idea to product: how to launch an app without coding</li>
+<li><span class="mono">Website</span>Workflow, automation and performance: building processes that work</li>
+</ul>
+<button class="btn btn-primary" type="button" data-go="7">Tell me when it opens</button>
+</div>
+</section>
+<section class="zone" id="zone-7" aria-labelledby="t7">
+<div class="panel glass">
+<p class="kicker mono"><span class="dot"></span>Area 07 · Contact</p>
+<h2 id="t7">Let's talk about your project.</h2>
+<div class="form-box" id="form-box">
+<form class="form" id="contact-form" novalidate>
+<div class="form-row">
+<label>Full name<input name="nom" type="text" autocomplete="name" required></label>
+<label>Company<input name="entreprise" type="text" autocomplete="organization"></label>
+</div>
+<div class="form-row">
+<label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+<label>Phone<input name="telephone" type="tel" autocomplete="tel"></label>
+</div>
+<label>What you need<select name="besoin" required>
+<option value="">Choose a service</option>
+<option>Digital solutions (app, platform, website, automation)</option>
+<option>Marketing strategy &amp; product launch</option>
+<option>Consulting &amp; support</option>
+<option>SEO &amp; Google Ads</option>
+<option>Logo &amp; brand guidelines</option>
+<option>Video presentation</option>
+<option>Social media kit</option>
+<option>Training with NSP Academia</option>
+</select></label>
+<label>Your message<textarea name="message" rows="2" maxlength="5000" required></textarea></label>
+<label class="form-trap" aria-hidden="true">Leave empty<input name="site_web" type="text" tabindex="-1" autocomplete="off"></label>
+<button class="btn btn-primary btn-send" type="submit">
+<span class="send-ico" aria-hidden="true">
+<svg class="i-plane" viewBox="0 0 24 24"><path d="M20.5 3.5 10 14M20.5 3.5 14 20.5 10 14l-6.5-4 17-6.5Z"/></svg>
+<i class="send-spin"></i>
+<svg class="i-retry" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 3.5V8H15"/></svg>
+</span>
+<span id="send-label">Send a message</span>
+</button>
+<p class="form-status small" id="form-status" role="status"></p>
+</form>
+<div class="form-done" id="form-done" tabindex="-1" hidden>
+<svg class="done-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="m20 33 8.5 8.5L45 24"/></svg>
+<h3 id="done-title"></h3>
+<p id="done-text"></p>
+<button class="btn btn-ghost" type="button" id="done-again">Write another message</button>
+</div>
+</div>
+<address class="contact mono">
+<a href="tel:+221762009857">+221 76 200 98 57</a>
+<a href="mailto:nocodesolutionproviders@gmail.com">nocodesolutionproviders@gmail.com</a>
+<span>Dakar, Keur Massar</span>
+</address>
+<p class="pages"><a href="/en/services/">All our services</a><a href="/en/work/">Our work</a><a href="/en/about/">About</a></p>
+<p class="legal mono">© 2026 NSP — No Code Solutions Provider</p>
+</div>
+</section>
+</main>
+<div id="pins" aria-hidden="true"></div>
+<div id="hotspots" class="hotspots"></div>
+<div id="bubble" class="bubble" aria-live="polite"></div>
+<div class="visit" id="visit" role="dialog" aria-modal="true" aria-labelledby="visit-title" hidden>
+<div class="visit-card">
+<img class="visit-bot" src="/brand/mascotte.webp" alt="" width="382" height="331">
+<h2 id="visit-title">How would you like to tour the HQ?</h2>
+<button class="visit-opt visit-opt-main" type="button" id="visit-guided">
+<span class="visit-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></span>
+<span><b>Guided tour</b><small>The robot shows you around all 8 areas in about a minute.</small></span>
+</button>
+<button class="visit-opt" type="button" id="visit-free">
+<span class="visit-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span>
+<span><b>On my own</b><small>Explore at your own pace.</small></span>
+</button>
+<p class="visit-note">You can start the guided tour at any time.</p>
+</div>
+</div>
+<div class="guide" id="guide" role="region" aria-label="Guided tour" hidden>
+<img class="guide-bot" src="/brand/mascotte.webp" alt="" width="382" height="331">
+<div class="guide-body">
+<p class="guide-step mono" id="guide-step">Stop 1 / 8</p>
+<p class="guide-text" id="guide-text" aria-live="polite"></p>
+<span class="guide-bar" aria-hidden="true"><i id="guide-bar"></i></span>
+</div>
+<div class="guide-ctl">
+<button type="button" id="guide-pause" aria-label="Pause"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></button>
+<button type="button" id="guide-next" aria-label="Next stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 7 7-7 7M17 5v14"/></svg></button>
+<button type="button" id="guide-stop" aria-label="End the tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+</div>
+<div id="hint" class="hint" aria-hidden="true"><span class="mono">Explore ▸</span><b></b></div>
+<div id="warp-label" class="warp-label" aria-hidden="true"><span class="mono"></span><b></b></div>
+<aside id="detail" class="detail" aria-hidden="true" aria-labelledby="detail-title">
+<div class="detail-top">
+<button type="button" class="btn btn-ghost detail-back" id="detail-back"><span aria-hidden="true">←</span> Back to the HQ</button>
+<span class="mono detail-code" id="detail-code"></span>
+</div>
+<div class="detail-body" id="detail-body" data-lenis-prevent></div>
+</aside>
+<aside class="compose glass" id="compose" aria-labelledby="compose-title" data-lenis-prevent>
+<h2 id="compose-title">Build your project.</h2>
+<p class="compose-lead">Choose what you need: the right teams light up on the island.</p>
+<div class="compose-needs" id="compose-needs" role="group" aria-label="What you need"></div>
+<div class="compose-plan" id="compose-plan" aria-live="polite"></div>
+<button class="btn btn-primary" type="button" id="compose-send" disabled>Request this quote</button>
+</aside>
+<div class="dock">
+<button class="btn btn-ghost glass dock-btn" type="button" data-overview aria-pressed="false">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3L18.8 8 12 11.7 5.2 8 12 4.3ZM5 9.7l6 3.3v6.7l-6-3.3V9.7Zm8 10V13l6-3.3v6.7l-6 3.3Z" fill="currentColor"/></svg>
+<span id="dock-label">Overview</span>
+</button>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+</div>
+<nav class="mnav" id="mnav" aria-label="Areas of the HQ" data-lenis-prevent-touch>
+<div class="dial" id="dial">
+<span class="dial-notch" aria-hidden="true"></span>
+<div class="dial-ring" id="dial-ring"></div>
+</div>
+<button class="mnav-now" id="mnav-now" type="button" aria-expanded="false" aria-controls="qmap">
+<b id="mnav-name">Home</b>
+<span class="mono"><span id="mnav-code">00 / 07</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 14 5-5 5 5"/></svg>Map</span>
+</button>
+</nav>
+<div class="qmap" id="qmap" role="dialog" aria-modal="true" aria-labelledby="qmap-title" hidden>
+<div class="qmap-sheet">
+<div class="qmap-head">
+<p class="mono" id="qmap-title">Map of the HQ</p>
+<button class="qmap-close" type="button" data-close-map aria-label="Close the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="qmap-island">
+<span class="qmap-ring" aria-hidden="true"></span>
+<div class="qmap-nodes" id="qmap-nodes"></div>
+</div>
+<div class="qmap-actions">
+<button class="btn btn-primary btn-tour" type="button" data-tour><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>Guided tour</button>
+<button class="btn btn-ghost qmap-ov" id="qmap-overview" type="button">The whole island in 3D</button>
+</div>
+</div>
+</div>
 </body>
 </html>
