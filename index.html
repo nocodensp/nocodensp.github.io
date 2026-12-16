@@ -30,6 +30,17 @@
       try { t = localStorage.getItem('nsp-theme2'); } catch (e) {}
       if (t !== 'dark') t = 'light';
       document.documentElement.dataset.theme = t;
+      // Crossing to and from the other pages (src/holo.css)
+      ['pagereveal', 'pageswap'].forEach(function (n) {
+        addEventListener(n, function (e) {
+          var v = e.viewTransition, d = document, no = function () {};
+          if (!v) return;
+          d.documentElement.classList.add('crossing');
+          if (n === 'pageswap') { var w = d.body.classList.contains('in-detail') ? d.querySelector('.detail') : d.querySelector('.panel.in'); if (w) w.classList.add('crossing-pane'); }
+          v.ready.catch(no);
+          v.finished.catch(no).then(function () { d.documentElement.classList.remove('crossing'); var w = d.querySelector('.crossing-pane'); if (w) w.classList.remove('crossing-pane'); });
+        });
+      });
       // Coming back from another page: no splash, the island is there at once and the 3D follows
       var seen = null;
       try { seen = sessionStorage.getItem('nsp-vu'); } catch (e) {}
@@ -49,10 +60,10 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
   <script>(function(){var q=location.search,n=navigator,c=n.connection||{},s=null;try{s=localStorage.getItem('nsp-mode')}catch(e){}
 if(!/[?&]3d/.test(q)&&(/[?&]lite/.test(q)||/^lite/.test(s||'')||(s!=='3d'&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')||(n.deviceMemory||8)<=2||(n.hardwareConcurrency||8)<=2))))return;
-["three.module-DS65UI9p.js","three.core-DSrHsnE-.js","EffectComposer-D4YegwDa.js","ShaderPass-CDmEKeaI.js","Pass-DqX25y50.js","RenderPass-D90NXTXK.js","OutputPass-BaJhh-t_.js","RoomEnvironment-C5clW-6e.js","world-V-wqM8Rz.js","fuse-Cb7gZpom.js","RoundedBoxGeometry-BL8InYwQ.js","textures-CdHZZRFF.js","mascot-BhZ3j7NG.js"].forEach(function(f){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href='/assets/'+f;document.head.appendChild(l)})})()</script>
-  <script type="module" crossorigin src="/assets/main-Bg3HBq2M.js"></script>
+["three.module-DS65UI9p.js","three.core-DSrHsnE-.js","EffectComposer-D4YegwDa.js","ShaderPass-CDmEKeaI.js","Pass-DqX25y50.js","RenderPass-D90NXTXK.js","OutputPass-BaJhh-t_.js","RoomEnvironment-C5clW-6e.js","world-DVV-akQM.js","fuse-BiTeKK7Y.js","RoundedBoxGeometry-BL8InYwQ.js","textures-CdHZZRFF.js","mascot-CoTVP0vj.js"].forEach(function(f){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href='/assets/'+f;document.head.appendChild(l)})})()</script>
+  <script type="module" crossorigin src="/assets/main-BBi1qDCq.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/gsap-Bjnq05Rt.js">
-  <link rel="stylesheet" crossorigin href="/assets/main-C_4oZ2yk.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-Caa7mYmt.css">
 </head>
 <body>
   <a class="skip" href="#zone-0">Aller au contenu</a>
