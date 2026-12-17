@@ -14,8 +14,14 @@ function gardeDir(string $sub = ''): string {
     $site = rtrim((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
     $root = in_array($sub, ['bloques', 'passes'], true) ? $site : dirname($site);
     if ($root === '' || $root === '.' || $root === '/') return '';
-    $dir = $root . '/.nsp-garde' . ($sub !== '' ? '/' . $sub : '');
-    if (!is_dir($dir)) @mkdir($dir, 0700, true);
+    $base = $root . '/.nsp-garde';
+    $dir = $base . ($sub !== '' ? '/' . $sub : '');
+    // le serveur web doit pouvoir vérifier qu'un blocage existe, sans pouvoir lister le dossier
+    $mode = $root === $site ? 0711 : 0700;
+    foreach ([$base, $dir] as $d) {
+        if (!is_dir($d)) @mkdir($d, $mode);
+        if ((@fileperms($d) & 0777) !== $mode) @chmod($d, $mode);
+    }
     return is_dir($dir) ? $dir : '';
 }
 function gardeIp(): string {

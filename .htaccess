@@ -10,6 +10,11 @@ ErrorDocument 403 /gardien.php
   RewriteCond %{HTTP_HOST} ^www\.nspsenegal\.com$ [NC]
   RewriteRule ^(.*)$ https://nspsenegal.com/$1 [R=301,L]
 
+  #DIAG
+  RewriteRule ^diag-ip$ https://nspsenegal.com/?ip=%{REMOTE_ADDR} [R=302,L]
+  RewriteCond %{DOCUMENT_ROOT}/.nsp-garde/bloques/%{REMOTE_ADDR} -f
+  RewriteRule ^diag-f$ https://nspsenegal.com/?trouve [R=302,L]
+  #FIN
   # Adresses IP bloquées par le gardien (garde.php) : tout le site leur est fermé, sauf la page « Halte ».
   # Un visiteur débloqué à la main porte un laissez-passer valable un jour.
   RewriteCond %{HTTP_COOKIE} (?:^|;\s*)nsp-visiteur=([0-9a-f]{32})(?:;|$)
