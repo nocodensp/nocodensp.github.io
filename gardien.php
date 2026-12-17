@@ -14,6 +14,7 @@ try {
     $ip = gardeIp();
     $uri = (string) ($_SERVER['REQUEST_URI'] ?? '');
     $direct = str_starts_with($uri, '/gardien.php');
+    $refus = false;
 
     // « Je suis un visiteur » : seulement depuis cette page, et seulement pour une adresse bloquée
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $direct && isset($_POST['visiteur'])) {
@@ -22,6 +23,7 @@ try {
             header('Location: /', true, 303);
             exit;
         }
+        $refus = true;
     }
 
     $was = gardeBloque($ip);
@@ -44,7 +46,9 @@ try {
     if ($end) {
         $box .= '<div class="no"><dt>Accès au site</dt><dd>Bloqué jusqu’au ' . date('d/m/Y à H:i', $end) . '</dd></div></dl>'
             . '<p>Trop de tentatives sont venues de cette adresse. <b>À chaque récidive, le blocage s’allonge</b> : 15 minutes, 2 heures, 1 jour, puis 7 jours.</p>'
-            . '<form method="post" action="/gardien.php"><p>Vous n’y êtes pour rien ? Une même adresse IP sert parfois à plusieurs personnes.</p><button class="go" name="visiteur" value="1">Je suis un visiteur, laissez-moi entrer</button></form>';
+            . ($refus ? '<p>Cette adresse a déjà été débloquée deux fois aujourd’hui. Attendez la fin du blocage, ou appelez-nous au <a href="tel:+221762009857">+221 76 200 98 57</a>.</p>'
+                : '<form method="post" action="/gardien.php"><p>Vous n’y êtes pour rien ? Une même adresse IP sert parfois à plusieurs personnes.<br><span lang="en">Not you? Press the button to enter the site.</span></p><button class="go" name="visiteur" value="1">Je suis un visiteur</button></form>');
+        $page = (string) preg_replace('~<p>Cette adresse n’existe.*?</p>~s', '', $page);
         $page = (string) preg_replace('~<a class="go".*?</a>~s', '', $page);
         $page = str_replace('Halte ! On ne passe pas.', 'Halte ! Accès bloqué.', $page);
     } else {
