@@ -34,7 +34,7 @@ try {
         [$tries, $new] = gardeNoter($ip, ($_SERVER['REQUEST_METHOD'] ?? '') . ' ' . $uri);
         $end = max($end, $new);
     } elseif ($was === 0 && !$direct && !$sent && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && !gardeSuspecte($uri)) {
-        // le blocage vient de se terminer : la page demandée s'ouvre
+        // le blocage vient de se terminer : retour à l'accueil
         header('Location: /', true, 302);
         exit;
     }

@@ -9,18 +9,15 @@ const GARDE_DUREES = [900, 7200, 86400, 604800]; // 15 minutes, puis 2 heures, 1
 const GARDE_MEMOIRE = 2592000;                   // tout est oublié après 30 jours
 const GARDE_LAISSEZ = 2;                         // déblocages « je suis un visiteur » par jour
 
-/** Dossier du gardien : comptes et journal à côté du site ; blocages et laissez-passer dans le site, où .htaccess peut les lire (adresse interdite). */
+/** Dossier du gardien, à côté du site : jamais consultable, et conservé quand le site est republié. */
 function gardeDir(string $sub = ''): string {
-    $site = rtrim((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
-    $root = in_array($sub, ['bloques', 'passes'], true) ? $site : dirname($site);
+    $root = dirname(rtrim((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''), '/'));
     if ($root === '' || $root === '.' || $root === '/') return '';
-    $base = $root . '/.nsp-garde';
-    $dir = $base . ($sub !== '' ? '/' . $sub : '');
-    // le serveur web doit pouvoir vérifier qu'un blocage existe, sans pouvoir lister le dossier
-    $mode = $root === $site ? 0711 : 0700;
-    foreach ([$base, $dir] as $d) {
-        if (!is_dir($d)) @mkdir($d, $mode);
-        if ((@fileperms($d) & 0777) !== $mode) @chmod($d, $mode);
+    $base = $root . '/.nsp-gardien';
+    // .htaccess doit pouvoir vérifier qu'un blocage ou un laissez-passer existe (0711 : sans lister) ; les comptes restent privés
+    foreach ([$base => 0711] + ($sub !== '' ? [$base . '/' . $sub => $sub === 'compte' ? 0700 : 0711] : []) as $dir => $mode) {
+        if (!is_dir($dir)) @mkdir($dir, $mode);
+        if (is_dir($dir) && (fileperms($dir) & 0777) !== $mode) @chmod($dir, $mode);
     }
     return is_dir($dir) ? $dir : '';
 }
@@ -68,7 +65,7 @@ function gardeMenage(): void {
         $dir = gardeDir($sub);
         foreach ($dir === '' ? [] : (glob($dir . '/*') ?: []) as $f) if ((int) @filemtime($f) < time() - $age) @unlink($f);
     }
-    $log = gardeDir() . '/journal.txt';
+    $log = gardeDir('compte') . '/journal.txt';
     if (is_file($log) && (int) @filesize($log) > 200000) {
         @file_put_contents($log, implode('', array_slice(@file($log) ?: [], -1000)), LOCK_EX);
     }
@@ -95,7 +92,8 @@ function gardeNoter(string $ip, string $what): array {
     }
     gardeEcrire($ip, $d);
     $line = gmdate('Y-m-d H:i:s') . "\t$ip\t" . substr((string) preg_replace('/[^\x21-\x7E]+/', ' ', $what), 0, 200) . ($end ? "\tBLOQUÉ jusqu'au " . gmdate('Y-m-d H:i', $end) : '') . "\n";
-    @file_put_contents(gardeDir() . '/journal.txt', $line, FILE_APPEND | LOCK_EX);
+    $log = gardeDir('compte') . '/journal.txt';
+    @file_put_contents($log, $line, FILE_APPEND | LOCK_EX);
     if (random_int(1, 40) === 1) gardeMenage();
     return [$tries, $end];
 }
