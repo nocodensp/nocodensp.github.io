@@ -9,6 +9,17 @@ ErrorDocument 403 /gardien.php
   RewriteEngine On
   RewriteCond %{HTTP_HOST} ^www\.nspsenegal\.com$ [NC]
   RewriteRule ^(.*)$ https://nspsenegal.com/$1 [R=301,L]
+
+  # Adresses IP bloquées par le gardien (garde.php) : tout le site leur est fermé, sauf la page « Halte ».
+  # Un visiteur débloqué à la main porte un laissez-passer valable un jour.
+  RewriteCond %{HTTP_COOKIE} (?:^|;\s*)nsp-visiteur=([0-9a-f]{32})(?:;|$)
+  RewriteCond %{DOCUMENT_ROOT}/../.nsp-garde/passes/%1 -f
+  RewriteRule ^ - [E=NSP_VISITEUR:1]
+  RewriteCond %{ENV:NSP_VISITEUR} !=1
+  RewriteCond %{REQUEST_URI} !^/(gardien\.php$|brand/mascotte|\.well-known/)
+  RewriteCond %{DOCUMENT_ROOT}/../.nsp-garde/bloques/%{REMOTE_ADDR} -f
+  RewriteRule ^ - [F,L]
+
   RewriteRule ^contactez-nous/?$ https://nspsenegal.com/services/#devis [R=301,NE,L]
   RewriteRule ^nos(\ |\+|%20)projets/?$ https://nspsenegal.com/nos-projets/ [R=301,L]
   RewriteRule ^(blog|news)(/.*)?$ https://nspsenegal.com/services/ [R=301,L]
