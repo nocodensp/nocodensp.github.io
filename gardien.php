@@ -26,6 +26,7 @@ try {
         $refus = true;
     }
 
+    $held = $ip !== '' && is_file(gardeDir('bloques') . '/' . $ip);
     $was = gardeBloque($ip);
     $end = $was;
     $tries = 0;
@@ -35,7 +36,7 @@ try {
         gardeRetirer();
         [$tries, $new] = gardeNoter($ip, ($_SERVER['REQUEST_METHOD'] ?? '') . ' ' . $uri);
         $end = max($end, $new);
-    } elseif ($was === 0 && !$direct && !$sent && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && !gardeSuspecte($uri)) {
+    } elseif ($held && $was === 0 && !$direct && !$sent && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && !gardeSuspecte($uri)) {
         // le blocage vient de se terminer : retour à l'accueil
         header('Location: /', true, 302);
         exit;
