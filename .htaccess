@@ -13,11 +13,11 @@ ErrorDocument 403 /gardien.php
   # Adresses IP bloquées par le gardien (garde.php) : tout le site leur est fermé, sauf la page « Halte ».
   # Un visiteur débloqué à la main porte un laissez-passer valable un jour.
   RewriteCond %{HTTP_COOKIE} (?:^|;\s*)nsp-visiteur=([0-9a-f]{32})(?:;|$)
-  RewriteCond %{DOCUMENT_ROOT}/../.nsp-garde/passes/%1 -f
+  RewriteCond %{DOCUMENT_ROOT}/.nsp-garde/passes/%1 -f
   RewriteRule ^ - [E=NSP_VISITEUR:1]
   RewriteCond %{ENV:NSP_VISITEUR} !=1
   RewriteCond %{REQUEST_URI} !^/(gardien\.php$|brand/mascotte|\.well-known/)
-  RewriteCond %{DOCUMENT_ROOT}/../.nsp-garde/bloques/%{REMOTE_ADDR} -f
+  RewriteCond %{DOCUMENT_ROOT}/.nsp-garde/bloques/%{REMOTE_ADDR} -f
   RewriteRule ^ - [F,L]
 
   RewriteRule ^contactez-nous/?$ https://nspsenegal.com/services/#devis [R=301,NE,L]

@@ -9,9 +9,10 @@ const GARDE_DUREES = [900, 7200, 86400, 604800]; // 15 minutes, puis 2 heures, 1
 const GARDE_MEMOIRE = 2592000;                   // tout est oublié après 30 jours
 const GARDE_LAISSEZ = 2;                         // déblocages « je suis un visiteur » par jour
 
-/** Dossier du gardien, à côté du site et jamais consultable. */
+/** Dossier du gardien : comptes et journal à côté du site ; blocages et laissez-passer dans le site, où .htaccess peut les lire (adresse interdite). */
 function gardeDir(string $sub = ''): string {
-    $root = dirname((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''));
+    $site = rtrim((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
+    $root = in_array($sub, ['bloques', 'passes'], true) ? $site : dirname($site);
     if ($root === '' || $root === '.' || $root === '/') return '';
     $dir = $root . '/.nsp-garde' . ($sub !== '' ? '/' . $sub : '');
     if (!is_dir($dir)) @mkdir($dir, 0700, true);
