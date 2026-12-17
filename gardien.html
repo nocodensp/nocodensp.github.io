@@ -6,16 +6,19 @@
 .post img{position:absolute;left:50%;bottom:30px;width:210px;height:auto;margin-left:-105px;animation:bob 3s ease-in-out 1.4s infinite}
 .scan{position:absolute;left:50%;bottom:120px;width:320px;height:190px;margin-left:-160px;transform-origin:50% 0;background:linear-gradient(rgba(63,192,238,.5),transparent);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);animation:look 4s ease-in-out 1.4s infinite alternate}
 .door{position:absolute;left:0;right:0;bottom:0;height:34px;border-radius:8px;background:repeating-linear-gradient(120deg,#F5B83D 0 20px,#26215C 20px 40px);animation:shut .7s cubic-bezier(.3,1.5,.5,1) .4s backwards}
-main{position:relative;max-width:600px;padding:30px 30px 34px;border:1px solid rgba(63,192,238,.42);border-radius:4px;background:linear-gradient(170deg,rgba(19,38,112,.95),rgba(8,13,54,.97));box-shadow:0 0 30px -10px rgba(63,192,238,.6)}
+main{position:relative;max-width:600px;padding:30px 30px 34px;border:1px solid rgba(63,192,238,.42);border-radius:22px;background:linear-gradient(170deg,rgba(19,38,112,.95),rgba(8,13,54,.97));box-shadow:0 0 30px -10px rgba(63,192,238,.6)}
 h1{margin:0 0 12px;font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em}p{margin:0 0 12px;color:#B8C4EA}p b{color:#F3F7FF;font-weight:600}
 a{color:#7FD6F7}.go{display:inline-flex;align-items:center;min-height:50px;margin-top:8px;padding:0 26px;border-radius:99px;background:#3FC0EE;color:#0B0E3A;font-weight:600;text-decoration:none}.go:hover{background:#6FD3F5}
+.id{display:grid;gap:8px;margin:18px 0;text-align:left}.id div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 18px;padding:11px 16px;border-radius:14px;background:rgba(63,192,238,.12);border:1px solid rgba(63,192,238,.3)}dt{color:#B8C4EA}dd{margin:0;font-weight:600;overflow-wrap:anywhere}.id .no{background:rgba(240,112,90,.16);border-color:rgba(240,112,90,.6)}
+button{border:0;font:inherit;cursor:pointer}.tell span{font-size:16px;user-select:all}
 @keyframes bob{50%{transform:translateY(-7px)}}@keyframes look{from{transform:rotate(-34deg)}to{transform:rotate(34deg)}}@keyframes shut{from{transform:translateY(120%)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head>
 <body><div class="post" aria-hidden="true"><i class="scan"></i><img src="/brand/mascotte.webp" width="382" height="331" alt=""><i class="door"></i></div>
 <main><h1>Halte ! On ne passe pas.</h1>
 <p>Cette adresse n’existe que dans la tête des curieux. <b>Il n’y a rien à prendre ici</b> : aucun mot de passe, aucune base de données, aucune donnée de client.</p>
-<p>Le serveur garde la trace de cette visite : l’heure, l’adresse IP et la page demandée.</p>
-<p>Vous avez trouvé une vraie faille ? <a href="/.well-known/security.txt">Dites-le-nous</a>, nous vous en remercierons.</p>
+<!--garde-->
+<p>Cette visite est enregistrée : l’heure, l’adresse IP et la page demandée.</p>
+<p class="tell">Vous avez trouvé une vraie faille ? <a href="mailto:nocodesolutionproviders@gmail.com?subject=Faille%20de%20s%C3%A9curit%C3%A9%20sur%20nspsenegal.com&amp;body=Bonjour%2C%0A%0APage%20concern%C3%A9e%20%3A%20%0ACe%20que%20j%E2%80%99ai%20trouv%C3%A9%20%3A%20%0AComment%20le%20reproduire%20%3A%20%0A">Dites-le-nous par e-mail</a>, nous vous en remercierons.<br><span>nocodesolutionproviders@gmail.com</span></p>
 <p lang="en">Nothing to see here: no passwords, no database, no customer data. This visit is logged.</p>
 <a class="go" href="/">Retourner à l’accueil</a></main></body></html>

@@ -1,9 +1,16 @@
 <?php
 // Formulaire de contact de nspsenegal.com : envoie le message à la boîte de NSP.
-// Réponse JSON : {"ok": true} ou {"ok": false, "error": "champs|trop|envoi|refus|jeton|liens"}.
+// Réponse JSON : {"ok": true} ou {"ok": false, "error": "champs|email|trop|envoi|refus|jeton|liens"}.
 // GET ?jeton : donne un laissez-passer signé, valable une fois, demandé quand un visiteur commence à écrire.
 declare(strict_types=1);
 ini_set('display_errors', '0');
+// Le gardien renforce le formulaire ; s'il tombait en panne, le formulaire marcherait sans lui.
+try {
+    require_once __DIR__ . '/garde.php';
+    $garde = true;
+} catch (\Throwable $e) {
+    $garde = false;
+}
 
 const FROM = 'support@nspsenegal.com';
 // Boîte de réception provisoire, en base64 : ce dépôt est public, les robots à spam ne la lisent pas en clair.
@@ -99,6 +106,7 @@ function field(string $name, int $max, bool $multiline = false): string {
 
 // Champ piège, invisible pour les visiteurs : seul un robot le remplit.
 if (field('site_web', 200) !== '') {
+    if ($garde) gardeNoter(gardeIp(), 'formulaire : champ piège rempli');
     reply(200, ['ok' => true]);
 }
 
@@ -132,6 +140,13 @@ if (!checkdnsrr(substr(strrchr(TO, '@'), 1) . '.', 'MX')) {
     reply(503, ['ok' => false, 'error' => 'envoi']);
 }
 
+// Adresse e-mail dont le domaine n'existe pas : faute de frappe, ou adresse inventée.
+if ($garde && !gardeDomaine($email)) {
+    reply(422, ['ok' => false, 'error' => 'email']);
+}
+// Arnaques et démarchage : le message arrive quand même, mais signalé. On ne perd pas un vrai client.
+$signs = $garde ? gardeArnaque($nom . ' ' . $entreprise, $email, $message) : [];
+
 // Limite d'envois par visiteur.
 $file = sys_get_temp_dir() . '/nsp-contact-' . hash('sha256', $_SERVER['REMOTE_ADDR'] ?? '');
 $now = time();
@@ -139,7 +154,9 @@ $past = array_filter(
     array_map('intval', explode(',', (string) @file_get_contents($file))),
     fn (int $t): bool => $t > $now - WINDOW
 );
-if (count($past) >= MAX_SENDS) {
+// deux messages suspects suffisent, huit envois pour les autres
+if (count($past) >= ($signs ? 2 : MAX_SENDS)) {
+    if ($garde) gardeNoter(gardeIp(), 'formulaire : trop d\'envois');
     reply(429, ['ok' => false, 'error' => 'trop']);
 }
 $past[] = $now;
@@ -166,7 +183,7 @@ date_default_timezone_set('Africa/Dakar');
 $date = date('d/m/Y à H:i');
 // « Solutions digitales (app, plateforme…) » devient « Solutions digitales » dans l'objet.
 $service = trim((string) preg_replace('/\s*\(.*$/u', '', $besoin));
-$subject = "Nouvelle demande de $nom : $service";
+$subject = ($signs ? '[À vérifier] ' : '') . "Nouvelle demande de $nom : $service";
 
 /** Objet avec accents, en morceaux courts comme l'exige la norme des e-mails. */
 function encoded(string $text): string {
@@ -184,6 +201,7 @@ $text = "Nouvelle demande reçue depuis nspsenegal.com\n\n"
     . "E-mail : $email\n"
     . ($telephone !== '' ? "Téléphone : $telephone\n" : '')
     . "Besoin : $besoin\n\n"
+    . ($signs ? 'ATTENTION, message à vérifier : ' . implode(' ; ', $signs) . ".\nNe payez rien, n'ouvrez aucun lien et ne donnez aucun code.\n\n" : '')
     . "Message :\n$message\n\n"
     . "Reçue le $date. Pour répondre, utilisez « Répondre » : votre e-mail partira chez $nom.\n";
 
@@ -210,6 +228,13 @@ $name = h($nom);
 $service = h($service);
 $body = nl2br(h($message), false);
 $preview = h((string) preg_replace('/\s+/u', ' ', $message));
+
+$alert = '';
+if ($signs) {
+    $alert = '<tr><td class="pad" bgcolor="#FFF1D6" style="background:#FFF1D6;padding:18px 34px;font-size:16px;line-height:1.55;color:#5C3B00"><b style="font-size:17px">Message à vérifier</b><br>Ce message '
+        . h(implode(' ; ', $signs)) . '.<br>Ne payez rien, n’ouvrez aucun lien ni fichier et ne donnez aucun code avant d’avoir parlé à cette personne.<br>Adresse IP de l’expéditeur : '
+        . h(gardeIp()) . '</td></tr>';
+}
 
 $html = <<<HTML
 <!DOCTYPE html>
@@ -241,6 +266,7 @@ $html = <<<HTML
 </td></tr>
 
 <tr><td class="pad" bgcolor="#3FC0EE" style="background:#3FC0EE;padding:13px 34px;font-size:17px;font-weight:700;line-height:1.4">$service</td></tr>
+$alert
 
 <tr><td class="pad" style="padding:30px 34px 20px">
 <table role="presentation" cellpadding="0" cellspacing="0"><tr>
