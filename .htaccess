@@ -11,9 +11,25 @@ ErrorDocument 403 /gardien.php
   RewriteRule ^(.*)$ https://nspsenegal.com/$1 [R=301,L]
 
   #DIAG
-  RewriteRule ^diag-ip$ https://nspsenegal.com/?ip=%{REMOTE_ADDR} [R=302,L]
+  RewriteCond %{DOCUMENT_ROOT}/index.html -f
+  RewriteRule ^diag-a$ https://nspsenegal.com/?oui [R=302,L]
+  RewriteCond %{DOCUMENT_ROOT}/.nsp-garde -d
+  RewriteRule ^diag-b$ https://nspsenegal.com/?oui [R=302,L]
+  RewriteCond %{DOCUMENT_ROOT}/.nsp-garde/bloques -d
+  RewriteRule ^diag-c$ https://nspsenegal.com/?oui [R=302,L]
   RewriteCond %{DOCUMENT_ROOT}/.nsp-garde/bloques/%{REMOTE_ADDR} -f
-  RewriteRule ^diag-f$ https://nspsenegal.com/?trouve [R=302,L]
+  RewriteRule ^diag-d$ https://nspsenegal.com/?oui [R=302,L]
+  RewriteCond %{DOCUMENT_ROOT}/.nsp-garde/bloques/%{REMOTE_ADDR} -s
+  RewriteRule ^diag-e$ https://nspsenegal.com/?oui [R=302,L]
+  RewriteCond %{DOCUMENT_ROOT}/.nsp-garde/bloques/%{REMOTE_ADDR} -e
+  RewriteRule ^diag-f$ https://nspsenegal.com/?oui [R=302,L]
+  RewriteCond %{DOCUMENT_ROOT}/.htaccess -f
+  RewriteRule ^diag-g$ https://nspsenegal.com/?oui [R=302,L]
+  RewriteCond %{DOCUMENT_ROOT}/garde.php -f
+  RewriteRule ^diag-h$ https://nspsenegal.com/?oui [R=302,L]
+  RewriteCond %{REMOTE_ADDR} ^(.+)$
+  RewriteCond %{DOCUMENT_ROOT}/.nsp-garde/bloques/%1 -f
+  RewriteRule ^diag-i$ https://nspsenegal.com/?oui [R=302,L]
   #FIN
   # Adresses IP bloquées par le gardien (garde.php) : tout le site leur est fermé, sauf la page « Halte ».
   # Un visiteur débloqué à la main porte un laissez-passer valable un jour.
