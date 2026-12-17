@@ -3,7 +3,7 @@
 // Utilisé par gardien.php (page « Halte ») et contact.php. Les blocages sont appliqués par .htaccess.
 declare(strict_types=1);
 
-const GARDE_ESSAIS = 5;                          // tentatives permises…
+const GARDE_ESSAIS = 3;                          // tentatives permises…
 const GARDE_FENETRE = 600;                       // …en 10 minutes
 const GARDE_DUREES = [900, 7200, 86400, 604800]; // 15 minutes, puis 2 heures, 1 jour, 7 jours
 const GARDE_MEMOIRE = 2592000;                   // tout est oublié après 30 jours
